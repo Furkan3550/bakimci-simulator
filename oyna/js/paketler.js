@@ -1,0 +1,1 @@
+export const BOYUT = {"dunya2": 6493403, "parca": 1473342, "sise": 2361565, "yardim": 1763140, "kisi": 5527495, "dunya1": 9585750, "ambalaj": 4538684}, SURUM = {"dunya1": "9c355398", "dunya2": "08edc857", "kisi": "53bb9024", "ambalaj": "3fef57ed", "sise": "594f9d9d", "parca": "c9f925b1", "yardim": "07e19c54"}; // paket.py yazar

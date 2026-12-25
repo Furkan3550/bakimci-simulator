@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Bakımcı Simülatör</title>
+<meta name="description" content="Bir ambalaj fabrikasında bakımcı olarak çalıştığın 3B oyun. Tarayıcıda açılır, kurulum yok.">
+<link rel="icon" href="../ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/ikon-192.png"><link rel="manifest" href="../site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e12">
+<link rel="stylesheet" href="oyun.css">
+</head>
+<body>
+<canvas id="c" aria-label="Oyun görüntüsü"></canvas>
+<div id="arayuz">
+ <div id="yeret" aria-hidden="true"></div>
+ <div id="nisan" hidden></div>
+ <div id="hud" hidden>
+  <div id="ust-sol"><div id="hedef" hidden></div></div>
+  <div id="ust-sag"><div id="seviye"><b id="sv-ad"></b><i><em id="sv-cubuk"></em></i><span id="sv-puan"></span></div><div id="fps" hidden></div></div>
+  <div id="bildirimler" aria-live="polite"></div>
+  <div id="harita"><canvas id="hc" width="300" height="300"></canvas><div id="yer"></div><div id="saat"></div></div>
+  <div id="hiz" hidden><canvas id="hizc" width="360" height="360"></canvas></div>
+  <div id="beceri" hidden><b></b><span></span><i></i></div>
+  <div id="ipucu" hidden></div>
+  <div id="altyazi" hidden><b></b><span></span></div>
+  <div id="yazi-yer" hidden></div>
+ </div>
+ <section id="pano" hidden></section>
+ <section id="menu" hidden></section>
+ <div id="dokun" hidden></div>
+ <section id="baslik" hidden></section>
+ <section id="yuk"><div><h1>BAKIMCI<br>SİMÜLATÖR</h1><p id="yuk-ne">Atölye hazırlanıyor</p><i><em id="yuk-cubuk"></em></i><p id="yuk-not"></p></div></section>
+</div>
+<noscript><p style="position:fixed;inset:0;padding:40px;background:#0b0e12;color:#fff">Oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+<script>if("serviceWorker"in navigator&&!/[?&]sw=0/.test(location.search))navigator.serviceWorker.register("../sw.js").catch(function(){});</script>
+<script type="module" src="js/ana.js"></script>
+</body>
+</html>

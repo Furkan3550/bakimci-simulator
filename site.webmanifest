@@ -1,0 +1,28 @@
+{
+ "name": "Bakımcı Simülatör",
+ "short_name": "Bakımcı",
+ "description": "Fabrikada bakımcılığı öğreten 3B oyun",
+ "lang": "tr",
+ "id": "/bakimci-simulator/",
+ "start_url": "oyna/",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#0b0e12",
+ "theme_color": "#17232b",
+ "icons": [
+  {
+   "src": "img/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
