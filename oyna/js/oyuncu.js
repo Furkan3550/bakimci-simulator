@@ -1,9 +1,9 @@
 /* Oyuncu: girişler, yürüme/koşma, araca binme, kamera */
-import { THREE, ozel, scene, camera, canvas, clamp, lerp, damp, yumusa, aciFark, uzak, itele, isin, ustYuzey, DURUM, U, AYAR, $ } from './cekirdek.js?a4d2e5a';
-import { zeminHY, zeminTur, SU, CIMEN_IT } from './arazi.js?a4d2e5a';
-import { Kisi, modelYukle, klipYukle, KLIP, uzuvIK } from './kisi.js?a4d2e5a';
-import { ARABA, arabaFizik, arabaCiz, arabaKoy, otopilot, cagir, enYakinYol } from './araba.js?a4d2e5a';
-import { SES } from './ses.js?a4d2e5a'; import { EFEKT } from './efekt.js?a4d2e5a'; import { toz } from './parca.js?a4d2e5a';
+import { THREE, ozel, scene, camera, canvas, clamp, lerp, damp, yumusa, aciFark, uzak, itele, isin, ustYuzey, DURUM, U, AYAR, $ } from './cekirdek.js?c2da1db';
+import { zeminHY, zeminTur, SU, CIMEN_IT } from './arazi.js?c2da1db';
+import { Kisi, modelYukle, klipYukle, KLIP, uzuvIK } from './kisi.js?c2da1db';
+import { ARABA, arabaFizik, arabaCiz, arabaKoy, otopilot, cagir, enYakinYol } from './araba.js?c2da1db';
+import { SES } from './ses.js?c2da1db'; import { EFEKT } from './efekt.js?c2da1db'; import { toz } from './parca.js?c2da1db';
 export const TUS = {}; export const FARE = { x: 0, y: 0, kilit: false }; export const DOKUN = { x: 0, y: 0, var: false };
 export const OY = { x: 168, y: .2, z: -32, vy: 0, a: 0, v: 0, yerde: true, mod: 'yaya', ky: 0, kp: .16, kd: 3.4, anim: null, animT: 0, kilitli: false, k: null, sars: 0, egim: 0, inis: 0, kam: 0 };
 const V = THREE.Vector3; const bas = {}; export const tusBas = (kod, fn) => { (bas[kod] = bas[kod] || []).push(fn); };

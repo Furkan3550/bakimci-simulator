@@ -1,8 +1,8 @@
 /* Arayüz: gösterge, harita, menüler, bildirimler */
-import { camera, THREE, $, AYAR, KALITE, KART, K, DURUM, KATILAR, clamp, lerp, kayit, uzak } from './cekirdek.js?a4d2e5a';
-import { YOLLAR, BLOK, BLOKTUR, RUZGAR } from './arazi.js?a4d2e5a';
-import { TESIS } from './sehir.js?a4d2e5a';
-import { OY } from './oyuncu.js?a4d2e5a'; import { ARABA, RENK, rota , BECERI } from './araba.js?a4d2e5a'; import { SES, konus } from './ses.js?a4d2e5a'; import { HAVA, havaSec } from './gok.js?a4d2e5a';
+import { camera, THREE, $, AYAR, KALITE, KART, K, DURUM, KATILAR, clamp, lerp, kayit, uzak } from './cekirdek.js?c2da1db';
+import { YOLLAR, BLOK, BLOKTUR, RUZGAR } from './arazi.js?c2da1db';
+import { TESIS } from './sehir.js?c2da1db';
+import { OY } from './oyuncu.js?c2da1db'; import { ARABA, RENK, rota , BECERI } from './araba.js?c2da1db'; import { SES, konus } from './ses.js?c2da1db'; import { HAVA, havaSec } from './gok.js?c2da1db';
 export const PANOKAPA = { f: null, bekle: false };
 export const UI = { menu: false, pano: false, hedef: null, gps: null, gorevler: null };
 export const kac = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,7 +56,7 @@ const TUTEL = () => ARABA.elFren;
 function kaydiIndir() { const o = { oyun: 'Bakımcı Simülatör', tarih: new Date().toISOString(), kayit: {} }; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('vardiya_')) o.kayit[k.slice(8)] = JSON.parse(localStorage.getItem(k)); } } catch (e) { /* depolama kapalı */ } const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: 'application/json' })); a.download = 'bakimci-simulator-kayit.json'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 function kaydiYukle(soyle) { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const o = JSON.parse(await i.files[0].text()); if (!o || typeof o.kayit !== 'object' || !o.kayit.oyun || typeof o.kayit.oyun.puan !== 'number') throw 0; for (const k in o.kayit) if (/^[a-z]{2,12}$/i.test(k)) kayit.yaz(k, o.kayit[k]); location.reload(); } catch (e) { soyle('Bu dosya kayıt değil'); } }; i.click(); }
 export async function tamEkran() { try { if (document.fullscreenElement) await document.exitFullscreen(); else { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); try { await navigator.keyboard?.lock?.(['Escape']); } catch (e) { /* yalnız bazı tarayıcılarda */ } } } catch (e) { /* izin yok */ } }
-const KARTNOT = 'Windows Ayarları > Sistem > Ekran > Grafikler sayfasını aç. Listeden oyunu açtığın programı bul (Chrome, Edge ya da Claude; yoksa ekle), “Yüksek performans” seç. Sonra o programı tamamen kapatıp yeniden aç, laptop şarjda olsun.'; export const kartUyari = () => KARTNOT;
+const KARTNOT = 'Windows arama kutusuna “Grafik ayarları” yaz, çıkan sayfayı aç. Listeden oyunu açtığın programı bul (Chrome, Edge ya da Claude; yoksa ekle), “Yüksek performans” seç. Sonra o programı tamamen kapatıp yeniden aç, laptop şarjda olsun.'; export const kartUyari = () => KARTNOT;
 export const SEKME = [['harita', 'Harita'], ['gorev', 'İşler'], ['defter', 'Staj defteri'], ['araba', 'Araba'], ['ayar', 'Ayarlar'], ['tus', 'Tuşlar'], ['emek', 'Emeği geçenler']]; let sek = 'harita';
 export const MENU = { cagir: null, isin: null, basla: null, birak: null, cik: null, boyut: null, arabaRenk: null };
 export function menuAc(s) { // ana ekrandan da oyundan da açılır; ana ekrandaysa başlığı gizler

@@ -1,8 +1,8 @@
 /* Bakım atölyesi: tezgâhları 1. şahıstan, elle kullanma.
    Her tezgâh kendi yerel ekseninde kurulur: x sağ, y makineye doğru, z yukarı (metre). Operatör -y tarafında durur. Modelin ölçüleri assets/work/atolye2.py ile aynıdır. */
-import { THREE, $, scene, camera, canvas, clamp, lerp, damp, yumusa, rasgele, DURUM, U } from './cekirdek.js?a4d2e5a';
-import { FPU, OY, KAM, kameraKilitle, kameraBirak } from './oyuncu.js?a4d2e5a'; import { uzuvIK } from './kisi.js?a4d2e5a'; import { SES } from './ses.js?a4d2e5a'; import { EFEKT, netAc } from './efekt.js?a4d2e5a';
-import { TES, HY, HOL, TESK } from './tesis.js?a4d2e5a'; import { UI, KAY, kaydet, bildir, puan, pano, PANOKAPA, YERET } from './arayuz.js?a4d2e5a'; import { ETK, KARE } from './gorev.js?a4d2e5a'; import { ARABA } from './araba.js?a4d2e5a';
+import { THREE, $, scene, camera, canvas, clamp, lerp, damp, yumusa, rasgele, DURUM, U } from './cekirdek.js?c2da1db';
+import { FPU, OY, KAM, kameraKilitle, kameraBirak } from './oyuncu.js?c2da1db'; import { uzuvIK } from './kisi.js?c2da1db'; import { SES } from './ses.js?c2da1db'; import { EFEKT, netAc } from './efekt.js?c2da1db';
+import { TES, HY, HOL, TESK } from './tesis.js?c2da1db'; import { UI, KAY, kaydet, bildir, puan, pano, PANOKAPA, YERET } from './arayuz.js?c2da1db'; import { ETK, KARE } from './gorev.js?c2da1db'; import { ARABA } from './araba.js?c2da1db';
 const V = THREE.Vector3, PI = Math.PI; export const TZ = [], KANCA = []; export const tezgah = t => { TZ.push(t); return t; }; export let S = null;
 /* ---------- malzeme ve şekil yardımcıları (yerel eksen: z yukarı) ---------- */
 export const mz = (color, roughness = .5, metalness = 0, o = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, envMap: TES.ambalaj?.env || null, envMapIntensity: metalness > .5 ? 1.75 : 1.15, ...o });

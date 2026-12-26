@@ -1,7 +1,7 @@
 /* ÜRETİM MAKİNELERİNİN BAKIMI (devam): gergi ölçer ayarı, fan kayışı, laminasyon nipi */
-import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js?a4d2e5a'; import { SES } from './ses.js?a4d2e5a'; import { altyazi } from './arayuz.js?a4d2e5a';
-import { gecik, tezgah, S, MT, mz, kutu, sil, torna, boru, kume, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, cizim, gosterge, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG } from './atolye.js?a4d2e5a';
-import { n3, sor, siraKur, vir, sec, kar, ibre } from './tez_ortak.js?a4d2e5a';
+import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js?c2da1db'; import { SES } from './ses.js?c2da1db'; import { altyazi } from './arayuz.js?c2da1db';
+import { gecik, tezgah, S, MT, mz, kutu, sil, torna, boru, kume, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, cizim, gosterge, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG } from './atolye.js?c2da1db';
+import { n3, sor, siraKur, vir, sec, kar, ibre } from './tez_ortak.js?c2da1db';
 const PI = Math.PI, V = THREE.Vector3, C = Math.cos, N = Math.sin, golgesiz = o => { o.userData.icte = true; return o; };
 const yaz = (g, t, x, y, b = 14, c = '#fff', h = 'left', k = 600) => { g.font = `${k} ${b}px BC`; g.fillStyle = c; g.textAlign = h; g.textBaseline = 'middle'; g.fillText(t, x, y); };
 const kilit = (d, n, son) => ({ ad: 'Durdur, kilitle, etiketle', ip: 'Hangi sırayla?', n, gir() { siraKur('klt', ['Operatöre haber ver, makineyi durdur', 'Şalteri kapat', 'Kendi kilidini ve etiketini tak', 'START’a bas, kalkmadığını gör'], [['Önce haber ver', 'Habersiz durdurulan makineyi biri yeniden çalıştırır.'], ['Sıra atlandı', 'STOP’a basmak enerjiyi kesmez, şalter kapanmalı.'], ['Kilitsiz bırakma', 'Etiket uyarır, kilit engeller. İkisi birlikte takılır.'], ['Denemeden güvenme', 'Yanlış şalteri kapatmış olabilirsin.']], () => { d.klt = 1; son?.(); }); }, ok: () => d.klt });

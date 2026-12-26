@@ -1,6 +1,6 @@
 /* Atölye tezgâhları 3: motor test, kaplin ayarı, tork anahtarı */
-import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js?a4d2e5a'; import { SES } from './ses.js?a4d2e5a'; import { parca, toz } from './parca.js?a4d2e5a';
-import { gecik, tezgah, S, MT, mz, kutu, sil, torna, boru, kume, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, secim, cizim, gosterge, ipucu, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG } from './atolye.js?a4d2e5a';
+import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js?c2da1db'; import { SES } from './ses.js?c2da1db'; import { parca, toz } from './parca.js?c2da1db';
+import { gecik, tezgah, S, MT, mz, kutu, sil, torna, boru, kume, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, secim, cizim, gosterge, ipucu, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG } from './atolye.js?c2da1db';
 const PI = Math.PI, V = THREE.Vector3, C = h => new THREE.Color(h), sec = a => a[Math.floor(Math.random() * a.length)], vir = (x, n = 1) => (Math.abs(x) < .5 / 10 ** n ? 0 : x).toFixed(n).replace('.', ',');
 /* =============== MOTOR TEST =============== */
 const ETIK = [{ v: '230/400 V  Δ/Y', a: '6,0/3,5 A', b: 'Y', ne: 'Etikette 230/400 V Δ/Y yazıyor: sargının dayanacağı 230 V. 400 V şebekede yıldız bağlanır, her sargıya 230 V düşer.' }, { v: '400/690 V  Δ/Y', a: '3,5/2,0 A', b: 'D', ne: 'Etikette 400/690 V Δ/Y yazıyor: sargı 400 V’a dayanır. 400 V şebekede üçgen bağlanır.' }];

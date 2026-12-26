@@ -1,6 +1,6 @@
 /* Atölye tezgâhları 2: ark kaynağı, rulman ısıtıcı, komparatör, lehim */
-import { THREE, clamp, lerp, damp, yumusa, camera } from './cekirdek.js?a4d2e5a'; import { TUS } from './oyuncu.js?a4d2e5a'; import { SES } from './ses.js?a4d2e5a'; import { EFEKT } from './efekt.js?a4d2e5a'; import { parca, toz } from './parca.js?a4d2e5a';
-import { gecik, tezgah, S, MT, mz, kutu, sil, torna, boru, kume, talasHavuzu, sesli, el, elCubuk, elDinlen, lambaKare, altSil, dugme, surgu, secim, cizim, gosterge, ipucu, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG, isikAl } from './atolye.js?a4d2e5a'; import { rulmanKume } from './tez_a.js?a4d2e5a';
+import { THREE, clamp, lerp, damp, yumusa, camera } from './cekirdek.js?c2da1db'; import { TUS } from './oyuncu.js?c2da1db'; import { SES } from './ses.js?c2da1db'; import { EFEKT } from './efekt.js?c2da1db'; import { parca, toz } from './parca.js?c2da1db';
+import { gecik, tezgah, S, MT, mz, kutu, sil, torna, boru, kume, talasHavuzu, sesli, el, elCubuk, elDinlen, lambaKare, altSil, dugme, surgu, secim, cizim, gosterge, ipucu, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG, isikAl } from './atolye.js?c2da1db'; import { rulmanKume } from './tez_a.js?c2da1db';
 const PI = Math.PI, V = THREE.Vector3, C = h => new THREE.Color(h), sec = a => a[Math.floor(Math.random() * a.length)], vir = (x, n = 1) => x.toFixed(n).replace('.', ','), $q = s => document.querySelector(s);
 /* =============== ELEKTRİK ARK KAYNAĞI =============== */
 const KN = 100, KB = .11; // 110 mm dikiş, 100 dilim

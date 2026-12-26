@@ -1,5 +1,5 @@
 /* Gökyüzü: gerçek gökyüzü fotoğrafları arasında geçiş, güneş, ay, hava durumu, kademeli gölge */
-import { THREE, scene, camera, renderer, U, K, AYAR, clamp, lerp, yumusa, damp, doku, json, DURUM, GURULTU } from './cekirdek.js?a4d2e5a'; import { kucukGolge } from './derle.js?a4d2e5a';
+import { THREE, scene, camera, renderer, U, K, AYAR, clamp, lerp, yumusa, damp, doku, json, DURUM, GURULTU } from './cekirdek.js?c2da1db'; import { kucukGolge } from './derle.js?c2da1db';
 const V = THREE.Vector3, C3 = (r, g, b) => new V(r, g, b);
 /* saat, gök, gök parlaklığı, güneş şiddeti, güneş rengi, pozlama, güneş yüksekliği(°) */
 const A = [

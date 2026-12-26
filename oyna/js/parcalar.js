@@ -1,6 +1,6 @@
 /* Makine parçaları sehpası: dağıt, kes, çalıştır, sına. Modeller: assets/work/parcalar.py */
-import { THREE, $, renderer, camera, canvas, clamp, lerp, damp, yumusa, glb, paketYukle, scene, DURUM } from './cekirdek.js?a4d2e5a'; import { SES } from './ses.js?a4d2e5a'; import { TES, HY, TESK, HOL, ustEkle } from './tesis.js?a4d2e5a';
-import { vmal, tezgah, S, MT, mz, malKur, kutu, sil, torna, kume, elDinlen, altSil, dugme, surgu, secim, ipucu, uyar, FR, cerceve, tezgahKapat, q$ } from './atolye.js?a4d2e5a'; import { KAY, kaydet, puan, UI } from './arayuz.js?a4d2e5a';
+import { THREE, $, renderer, camera, canvas, clamp, lerp, damp, yumusa, glb, paketYukle, scene, DURUM } from './cekirdek.js?c2da1db'; import { SES } from './ses.js?c2da1db'; import { TES, HY, TESK, HOL, ustEkle } from './tesis.js?c2da1db';
+import { vmal, tezgah, S, MT, mz, malKur, kutu, sil, torna, kume, elDinlen, altSil, dugme, surgu, secim, ipucu, uyar, FR, cerceve, tezgahKapat, q$ } from './atolye.js?c2da1db'; import { KAY, kaydet, puan, UI } from './arayuz.js?c2da1db';
 const V = THREE.Vector3, PI = Math.PI;
 /* [ad, İngilizce, görevi, nasıl bozulur, bakımı] */
 export const PARCA = {
