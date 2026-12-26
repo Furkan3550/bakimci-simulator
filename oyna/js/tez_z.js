@@ -1,7 +1,7 @@
 /* Yardımcı tesis tezgâhları 2: kızgın yağ kazanı, pano termal tarama, kompanzasyon, mekanik salmastra */
-import { THREE, clamp, lerp, damp, yumusa, camera } from './cekirdek.js?9bde864'; import { SES } from './ses.js?9bde864'; import { parca, toz, kivilcim } from './parca.js?9bde864'; import { altyazi } from './arayuz.js?9bde864';
-import { tezgah, S, MT, mz, kutu, sil, torna, boru, kume, sesli, el, elDinlen, altSil, dugme, surgu, secim, gosterge, cizim, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG, TS, q$ } from './atolye.js?9bde864';
-import { n3, n3Sil, ibre, sor, siraKur, vir, sec, kar, TRM, termalAc, sicaklik, nisanYaz, altinda } from './tez_ortak.js?9bde864';
+import { THREE, clamp, lerp, damp, yumusa, camera } from './cekirdek.js?a4d2e5a'; import { SES } from './ses.js?a4d2e5a'; import { parca, toz, kivilcim } from './parca.js?a4d2e5a'; import { altyazi } from './arayuz.js?a4d2e5a';
+import { tezgah, S, MT, mz, kutu, sil, torna, boru, kume, sesli, el, elDinlen, altSil, dugme, surgu, secim, gosterge, cizim, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG, TS, q$ } from './atolye.js?a4d2e5a';
+import { n3, n3Sil, ibre, sor, siraKur, vir, sec, kar, TRM, termalAc, sicaklik, nisanYaz, altinda } from './tez_ortak.js?a4d2e5a';
 const PI = Math.PI, V = THREE.Vector3;
 /* =============== KIZGIN YAĞ KAZANI: BRÜLÖR =============== */
 const KZ = { goz: { k: 'ALEV SİNYALİ YOK', n: 'Alev gözünün camı kirlenmiş', i: 'Camdan alevi gördün ama ekran “alev yok” dedi. Alev var, onu gören göz kör.' }, gaz: { k: 'GAZ BASINCI DÜŞÜK', n: 'Gazın küresel vanası yarı kapalı kalmış', i: 'Gaz göstergesi 5 mbar. Normali 20. Gaz yolunu baştan takip et: vana, filtre, regülatör.' }, trafo: { k: 'ALEV SİNYALİ YOK', n: 'Ateşleme elektrodunun aralığı açılmış, kıvılcım atmıyor', i: 'Gaz vanası açıldı ama camdan hiç ışık görmedin, çıtırtı da yok. Gaz var, ateş yok.' } };

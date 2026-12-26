@@ -1,6 +1,6 @@
 /* Malzeme odası: her parça, malzeme ve alet için bilgi kartı.
    q(id, kategori, ad, İngilizcesi, 3B kurucu, {ne, tan, yer, kul:[], alet:[id], hata, iste, soru}) */
-import * as B from './malz3b.js?9bde864'; import * as C from './malz3c.js?9bde864'; import * as A from './malz3d.js?9bde864';
+import * as B from './malz3b.js?a4d2e5a'; import * as C from './malz3c.js?a4d2e5a'; import * as A from './malz3d.js?a4d2e5a';
 export const KAT = { bag: 'Cıvata ve somun', mil: 'Kayış, zincir, mil', rul: 'Rulman', siz: 'Sızdırmazlık', pno: 'Hava ve hidrolik', elk: 'Pano malzemesi', sen: 'Sensör ve kablo', kim: 'Yağ ve kimyasal', amb: 'Ambalaj makinesi', an: 'Anahtar ve pense', mon: 'Montaj aletleri', olc: 'Ölçü aletleri', kkd: 'Koruyucu ve kilit' };
 export const MZ = {}; const q = (id, k, ad, en, f, o) => { MZ[id] = { id, k, ad, en, f, ...o }; };
 const yy = (g, r, a) => B.yat(g, r, a);

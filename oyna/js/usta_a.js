@@ -1,5 +1,5 @@
 /* Atölye, makine bakım alanı ve yardımcı tesis tezgâhlarının gösterimleri: adım başlığı -> doğru hareket */
-import { OTO } from './usta.js?9bde864'; import { S, dunya, FR } from './atolye.js?9bde864'; import { camera, clamp } from './cekirdek.js?9bde864';
+import { OTO } from './usta.js?a4d2e5a'; import { S, dunya, FR } from './atolye.js?a4d2e5a'; import { camera, clamp } from './cekirdek.js?a4d2e5a';
 const PI = Math.PI, ek = (x, y, z) => { const v = dunya(x, y, z).clone().project(camera); return [v.x * .5 + .5, .5 - v.y * .5]; };
 const ek3 = o => { o.updateWorldMatrix(true, false); const v = camera.position.clone().setFromMatrixPosition(o.matrixWorld).project(camera); return [v.x * .5 + .5, .5 - v.y * .5]; };
 Object.assign(OTO, {

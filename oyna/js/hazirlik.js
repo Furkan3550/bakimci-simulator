@@ -1,7 +1,7 @@
 /* İşe hazırlık: iş emrini oku, takım arabasına doğru aleti, parçayı, malzemeyi ve koruyucuyu koy. Sonunda her birinin nedeni yazılır. */
-import { THREE, $, camera, clamp, lerp, damp, AYAR } from './cekirdek.js?9bde864'; import { KAY, kaydet, puan, pano, PANOKAPA, MENU, UI } from './arayuz.js?9bde864'; import { SES } from './ses.js?9bde864';
-import { S, tezgah, elDinlen, altSil, dugme, ipucu, FR, q$, tezgahAc, tezgahKapat, ONCE, TZ, ADIMK } from './atolye.js?9bde864'; import { MZ } from './malzveri.js?9bde864'; import { HAZ } from './hazveri.js?9bde864'; import { PL } from './plan.js?9bde864';
-import { parcaKur, diz, MASA, vur } from './malzeme.js?9bde864'; import { sil3, bitir3, kume3, kut, yer, yazY, malz3Kur } from './malz3b.js?9bde864'; import { anlat, sus } from './anlatim.js?9bde864'; import { gosterir, ustaAc } from './usta.js?9bde864';
+import { THREE, $, camera, clamp, lerp, damp, AYAR } from './cekirdek.js?a4d2e5a'; import { KAY, kaydet, puan, pano, PANOKAPA, MENU, UI } from './arayuz.js?a4d2e5a'; import { SES } from './ses.js?a4d2e5a';
+import { S, tezgah, elDinlen, altSil, dugme, ipucu, FR, q$, tezgahAc, tezgahKapat, ONCE, TZ, ADIMK } from './atolye.js?a4d2e5a'; import { MZ } from './malzveri.js?a4d2e5a'; import { HAZ } from './hazveri.js?a4d2e5a'; import { PL } from './plan.js?a4d2e5a';
+import { parcaKur, diz, MASA, vur } from './malzeme.js?a4d2e5a'; import { sil3, bitir3, kume3, kut, yer, yazY, malz3Kur } from './malz3b.js?a4d2e5a'; import { anlat, sus } from './anlatim.js?a4d2e5a'; import { gosterir, ustaAc } from './usta.js?a4d2e5a';
 const V = THREE.Vector3, _v = new V(), kac = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), kar = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 const D = { id: null, L: [], sec: new Set() }; window.HZR = D; const tz = id => TZ.find(t => t.id === id);
 const alt = () => { if (!D.L.length) return null; const h = vur(D.L.map(q => q.o.sec)); return h ? h.object.userData.sec : null; };

@@ -1,6 +1,6 @@
 /* El işleri tezgâhının ortak parçaları: tezgâh ayarı, altlık, sıralı iş düğmeleri, kollu alet, sprey. */
-import { THREE, camera, clamp, lerp, damp } from './cekirdek.js?9bde864'; import { parca } from './parca.js?9bde864'; import { S, altSil, dugme, hata, dunya, gecik, el, FR, kkdAdimi, sesli, gosterge, talasHavuzu, sarmalG, MT } from './atolye.js?9bde864'; import { n3, kar } from './tez_ortak.js?9bde864';
-import { malz3Kur, bitir3, kume3, yer, kut, silS, tor, dis, yaz, yazY, halka, bor } from './malz3b.js?9bde864'; import { ELIS } from './malzeme.js?9bde864';
+import { THREE, camera, clamp, lerp, damp } from './cekirdek.js?a4d2e5a'; import { parca } from './parca.js?a4d2e5a'; import { S, altSil, dugme, hata, dunya, gecik, el, FR, kkdAdimi, sesli, gosterge, talasHavuzu, sarmalG, MT } from './atolye.js?a4d2e5a'; import { n3, kar } from './tez_ortak.js?a4d2e5a';
+import { malz3Kur, bitir3, kume3, yer, kut, silS, tor, dis, yaz, yazY, halka, bor } from './malz3b.js?a4d2e5a'; import { ELIS } from './malzeme.js?a4d2e5a';
 const PI = Math.PI, C = Math.cos, N = Math.sin; export const Z = .9225;
 export const BX = { yer: ELIS, gizli: 1, elis: 1, usta: 1, op: [0, -1.0], lamba: 2.2, lambaYer: [-.46, -.30, .95], geri: .12 };
 /* mm ölçülü parça kümesini tezgâha koy */ export const P3 = (...o) => { const g = bitir3(kume3(...o), { otur: false }); S?.g.add(g); return g; };

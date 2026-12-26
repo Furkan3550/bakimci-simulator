@@ -1,5 +1,5 @@
 /* Sesler: hepsi kodla sentezlenir; motor silindir ateşlemelerinden üretilir */
-import { AYAR, clamp, lerp, DURUM } from './cekirdek.js?9bde864';
+import { AYAR, clamp, lerp, DURUM } from './cekirdek.js?a4d2e5a';
 const MOTOR = `registerProcessor('motor',class extends AudioWorkletProcessor{static get parameterDescriptors(){return[{name:'rpm',defaultValue:900,automationRate:'k-rate'},{name:'yuk',defaultValue:0,automationRate:'k-rate'},{name:'ses',defaultValue:0,automationRate:'k-rate'}]}
 constructor(){super();this.f=0;this.r=900;this.y=0;this.v=0;this.n=0;this.b1=new Float32Array(2048);this.b2=new Float32Array(2048);this.i=0;this.lp=0;this.lp2=0;this.hp=0;this.dc=0;this.t=0;this.g=[1,.93,1.06,.97,1.03,.91];this.off=[0,.008,-.006,.01,-.009,.004]}
 process(I,O,P){const o=O[0][0],R=P.rpm[0],Y=P.yuk[0],V=P.ses[0];for(let k=0;k<o.length;k++){this.r+=(R-this.r)*.0011;this.y+=(Y-this.y)*.0008;this.v+=(V-this.v)*.001;this.f+=this.r/60/2/sampleRate;if(this.f>=1)this.f-=1;let s=0;for(let c=0;c<6;c++){let p=(this.f+c/6+this.off[c])%1;if(p<0)p+=1;const w=p*720;if(w<200){const a=Math.exp(-w*.034)*Math.sin(w*.0436*(1+.25*this.y));s+=a*this.g[c]*(.45+.75*this.y)}}

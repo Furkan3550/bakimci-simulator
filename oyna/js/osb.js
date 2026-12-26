@@ -1,8 +1,8 @@
 /* Çiğli havası: komşu fabrikalar, sokak levhaları, banliyö treni, hemzemin geçit, palmiyeler, tuzla ve flamingolar */
-import { THREE, scene, U, K, clamp, lerp, damp, yumusa, uzak, rasgele, doku, duz, ozel, Kit, kutuG, silG, mat4, birles, katiEkle, canli, DURUM } from './cekirdek.js?9bde864';
-import { BLOK, YOLLAR, araziH, zeminH, CIMSIZ, YUKSELTI, SU, RUZGAR, TEPE } from './arazi.js?9bde864';
-import { M, CE, M_VITRIN, REN, blok, ag, citle, kulube, bariyer, bina, tabela, esyaKoy, M_CIZGI, TABELA } from './sehir.js?9bde864';
-import { duvarMal } from './tesis.js?9bde864'; import { aracGovde, ARACT } from './aracgovde.js?9bde864'; import { SES } from './ses.js?9bde864'; import { ARABA } from './araba.js?9bde864';
+import { THREE, scene, U, K, clamp, lerp, damp, yumusa, uzak, rasgele, doku, duz, ozel, Kit, kutuG, silG, mat4, birles, katiEkle, canli, DURUM } from './cekirdek.js?a4d2e5a';
+import { BLOK, YOLLAR, araziH, zeminH, CIMSIZ, YUKSELTI, SU, RUZGAR, TEPE } from './arazi.js?a4d2e5a';
+import { M, CE, M_VITRIN, REN, blok, ag, citle, kulube, bariyer, bina, tabela, esyaKoy, M_CIZGI, TABELA } from './sehir.js?a4d2e5a';
+import { duvarMal } from './tesis.js?a4d2e5a'; import { aracGovde, ARACT } from './aracgovde.js?a4d2e5a'; import { SES } from './ses.js?a4d2e5a'; import { ARABA } from './araba.js?a4d2e5a';
 const R = rasgele(35), rr = (a, b) => a + R() * (b - a), sec = a => a[Math.floor(R() * a.length)], PI = Math.PI;
 const PARK = [], park = (t, x, y, z, a, c) => { PARK.push({ t, x, y, z, a, c }); const L = [4.4, 5.2, 4.6, 9.5][t], W = [1.8, 2, 1.9, 2.5][t], s = Math.abs(Math.sin(a)) > .5; katiEkle(x - (s ? L : W) / 2, z - (s ? W : L) / 2, x + (s ? L : W) / 2, z + (s ? W : L) / 2, y + (t === 3 ? 3.4 : 1.5), y); };
 const PAL = [], palmiye = (x, z, y, s = 1) => { PAL.push([x, y ?? zeminH(x, z), z, s * rr(.85, 1.15)]); katiEkle(x - .28, z - .28, x + .28, z + .28, (y ?? 0) + 6, y ?? 0); };

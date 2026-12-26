@@ -1,7 +1,7 @@
 /* Yardımcı tesis tezgâhları 1: vidalı kompresör servisi, pompa değiştirme, hidrolik arıza, soğutma grubu */
-import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js?9bde864'; import { SES } from './ses.js?9bde864'; import { parca, toz } from './parca.js?9bde864'; import { altyazi } from './arayuz.js?9bde864';
-import { tezgah, S, MT, mz, kutu, sil, torna, boru, kume, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, secim, gosterge, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG, q$ } from './atolye.js?9bde864';
-import { n3, n3Sil, ibre, sor, siraKur, vir, sec, kar } from './tez_ortak.js?9bde864';
+import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js?a4d2e5a'; import { SES } from './ses.js?a4d2e5a'; import { parca, toz } from './parca.js?a4d2e5a'; import { altyazi } from './arayuz.js?a4d2e5a';
+import { tezgah, S, MT, mz, kutu, sil, torna, boru, kume, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, secim, gosterge, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG, q$ } from './atolye.js?a4d2e5a';
+import { n3, n3Sil, ibre, sor, siraKur, vir, sec, kar } from './tez_ortak.js?a4d2e5a';
 const PI = Math.PI, V = THREE.Vector3; const yagM = (c, o = .85) => new THREE.MeshStandardMaterial({ color: c, roughness: .08, transparent: true, opacity: o });
 const kilitle = (d, n) => [{ ad: 'Durdur, kilitle, etiketle', ip: () => d.kl ? 'Kilit takıldı, anahtar sende.' : 'Önce STOP, sonra ana şalter ve kilit.', n, gir() { d.kl = 0; dugme('STOP', b => { d.cal = 0; SES.kontaktor(); b.disabled = true; d.dr = 1; }); dugme('Şalteri kes, kilidini tak', () => { if (!d.dr) hata('stopsuz', 'Yük altında şalter kestin', 'Çalışan makineyi önce STOP ile durdur. Yük altında açılan şalterde ark olur.', 8); d.cal = 0; d.dr = 1; d.kl = 1; SES.anahtar(); SES.kontaktor(); }, { ana: true }); }, ok: () => d.kl }];
 /* =============== VİDALI KOMPRESÖR: 4000 SAAT SERVİSİ =============== */
