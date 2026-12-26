@@ -1,8 +1,8 @@
 /* El işleri tezgâhı 3: zincir, kablo ucu ve pabuç, conta kesme. */
-import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js'; import { SES } from './ses.js';
-import { S, tezgah, mz, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, gosterge, uyar, hata, FR, gecik } from './atolye.js'; import { n3, sor, vir, sec, kar } from './tez_ortak.js';
-import { malz3Kur, kume3, yer, kut, silS, tor, halka, bor, lev, yuvS, dis, alti, yaz, yazX, yazY, civata, pul, klipsK, zincirDis, ML } from './malz3b.js'; import { yuksuk, pabuc, siyirP, yuksukP, pabucP, tornavida, kombine } from './malz3c.js';
-import { Z, BX, P3, altlik, siraIs, cevir, cekicK, cekicVur, kam, tepsiK, penseY, fareYer, ekranYer } from './el_ortak.js';
+import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js?718ea4e'; import { SES } from './ses.js?718ea4e';
+import { S, tezgah, mz, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, gosterge, uyar, hata, FR, gecik } from './atolye.js?718ea4e'; import { n3, sor, vir, sec, kar } from './tez_ortak.js?718ea4e';
+import { malz3Kur, kume3, yer, kut, silS, tor, halka, bor, lev, yuvS, dis, alti, yaz, yazX, yazY, civata, pul, klipsK, zincirDis, ML } from './malz3b.js?718ea4e'; import { yuksuk, pabuc, siyirP, yuksukP, pabucP, tornavida, kombine } from './malz3c.js?718ea4e';
+import { Z, BX, P3, altlik, siraIs, cevir, cekicK, cekicVur, kam, tepsiK, penseY, fareYer, ekranYer } from './el_ortak.js?718ea4e';
 const PI = Math.PI, C = Math.cos, N = Math.sin;
 /* ================= ZİNCİR ================= */
 const ZP = 12.7, ZY = Z + .074, ZL = -.150, ZR = .150; /* iki dişli arası */

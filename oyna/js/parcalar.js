@@ -1,6 +1,6 @@
 /* Makine parçaları sehpası: dağıt, kes, çalıştır, sına. Modeller: assets/work/parcalar.py */
-import { THREE, $, renderer, camera, canvas, clamp, lerp, damp, yumusa, glb, paketYukle, scene, DURUM } from './cekirdek.js'; import { SES } from './ses.js'; import { TES, HY, TESK, HOL, ustEkle } from './tesis.js';
-import { vmal, tezgah, S, MT, mz, malKur, kutu, sil, torna, kume, elDinlen, altSil, dugme, surgu, secim, ipucu, uyar, FR, cerceve, tezgahKapat, q$ } from './atolye.js'; import { KAY, kaydet, puan, UI } from './arayuz.js';
+import { THREE, $, renderer, camera, canvas, clamp, lerp, damp, yumusa, glb, paketYukle, scene, DURUM } from './cekirdek.js?718ea4e'; import { SES } from './ses.js?718ea4e'; import { TES, HY, TESK, HOL, ustEkle } from './tesis.js?718ea4e';
+import { vmal, tezgah, S, MT, mz, malKur, kutu, sil, torna, kume, elDinlen, altSil, dugme, surgu, secim, ipucu, uyar, FR, cerceve, tezgahKapat, q$ } from './atolye.js?718ea4e'; import { KAY, kaydet, puan, UI } from './arayuz.js?718ea4e';
 const V = THREE.Vector3, PI = Math.PI;
 /* [ad, İngilizce, görevi, nasıl bozulur, bakımı] */
 export const PARCA = {

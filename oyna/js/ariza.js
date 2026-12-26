@@ -1,8 +1,8 @@
 /* Arızalar: hollerdeki yan makinelerde rastgele arıza. Pano açılır, gerçek uçlardan ölçülür, onarılır, denenir, deftere yazılır.
    Devre hesabı: devre.js. Modeller: assets/work/apano.py (yerel eksen: x sağ, y makineye doğru, z yukarı) */
-import { THREE, $, camera, canvas, clamp, lerp, damp, yumusa, glb, json, scene, DURUM, AYAR } from './cekirdek.js'; import { SES } from './ses.js'; import { EFEKT } from './efekt.js'; import { parca, toz, kivilcim } from './parca.js'; import { TES, HY, TESK, HOL, ustEkle } from './tesis.js'; import { MotorDevresi, ItmeDevresi } from './devre.js';
-import { S, MT, mz, vmal, malKur, kutu, sil, torna, kume, sesli, el, elDinlen, altSil, dugme, secim, gosterge, ipucu, uyar, hata, FR, cerceve, dunya, tezgahAc, tezgahKapat, q$ } from './atolye.js';
-import { UI, KAY, kaydet, bildir, puan, pano, PANOKAPA, altyazi, hedef, gpsKur, YERET } from './arayuz.js'; import { ETK, isVar } from './gorev.js'; import { OY } from './oyuncu.js'; import { katiEkle } from './cekirdek.js';
+import { THREE, $, camera, canvas, clamp, lerp, damp, yumusa, glb, json, scene, DURUM, AYAR } from './cekirdek.js?718ea4e'; import { SES } from './ses.js?718ea4e'; import { EFEKT } from './efekt.js?718ea4e'; import { parca, toz, kivilcim } from './parca.js?718ea4e'; import { TES, HY, TESK, HOL, ustEkle } from './tesis.js?718ea4e'; import { MotorDevresi, ItmeDevresi } from './devre.js?718ea4e';
+import { S, MT, mz, vmal, malKur, kutu, sil, torna, kume, sesli, el, elDinlen, altSil, dugme, secim, gosterge, ipucu, uyar, hata, FR, cerceve, dunya, tezgahAc, tezgahKapat, q$ } from './atolye.js?718ea4e';
+import { UI, KAY, kaydet, bildir, puan, pano, PANOKAPA, altyazi, hedef, gpsKur, YERET } from './arayuz.js?718ea4e'; import { ETK, isVar } from './gorev.js?718ea4e'; import { OY } from './oyuncu.js?718ea4e'; import { katiEkle } from './cekirdek.js?718ea4e';
 const V = THREE.Vector3, PI = Math.PI, sec = a => a[Math.floor(Math.random() * a.length)], vir = (x, n = 1) => (Math.abs(x) < .5 / 10 ** n ? 0 : x).toFixed(n).replace('.', ','), FZ = ['L1', 'L2', 'L3'], MU = ['U', 'V', 'W'];
 export const SAHA = {}; let NK = null, yuk = null; export let AKTIF = null; // {s, k, t0, ...}
 const YER = [

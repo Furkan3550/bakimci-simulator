@@ -1,6 +1,6 @@
 /* Atölye tezgâhları 2: ark kaynağı, rulman ısıtıcı, komparatör, lehim */
-import { THREE, clamp, lerp, damp, yumusa, camera } from './cekirdek.js'; import { TUS } from './oyuncu.js'; import { SES } from './ses.js'; import { EFEKT } from './efekt.js'; import { parca, toz } from './parca.js';
-import { gecik, tezgah, S, MT, mz, kutu, sil, torna, boru, kume, talasHavuzu, sesli, el, elCubuk, elDinlen, lambaKare, altSil, dugme, surgu, secim, cizim, gosterge, ipucu, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG, isikAl } from './atolye.js'; import { rulmanKume } from './tez_a.js';
+import { THREE, clamp, lerp, damp, yumusa, camera } from './cekirdek.js?718ea4e'; import { TUS } from './oyuncu.js?718ea4e'; import { SES } from './ses.js?718ea4e'; import { EFEKT } from './efekt.js?718ea4e'; import { parca, toz } from './parca.js?718ea4e';
+import { gecik, tezgah, S, MT, mz, kutu, sil, torna, boru, kume, talasHavuzu, sesli, el, elCubuk, elDinlen, lambaKare, altSil, dugme, surgu, secim, cizim, gosterge, ipucu, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG, isikAl } from './atolye.js?718ea4e'; import { rulmanKume } from './tez_a.js?718ea4e';
 const PI = Math.PI, V = THREE.Vector3, C = h => new THREE.Color(h), sec = a => a[Math.floor(Math.random() * a.length)], vir = (x, n = 1) => x.toFixed(n).replace('.', ','), $q = s => document.querySelector(s);
 /* =============== ELEKTRİK ARK KAYNAĞI =============== */
 const KN = 100, KB = .11; // 110 mm dikiş, 100 dilim

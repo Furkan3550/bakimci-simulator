@@ -1,5 +1,5 @@
 /* El işlerinin hazırlık listeleri */
-import { HAZ } from './hazveri.js';
+import { HAZ } from './hazveri.js?718ea4e';
 Object.assign(HAZ, {
   kopan: { is: 'Pompa gövdesinde M10 cıvata yüzeyin altında kopmuş. Gövde bozulmadan çıkarılacak, yenisi takılacak.', g: { gozluk: 'Matkap talaşı ve kırılan uç göze sıçrar.', pasS: 'Kaynamış dişe yürür, sökmeyi kolaylaştırır.', cekicD: 'Zımbaya vurmak için.', kilavuz: 'Kırık çıkınca dişi temizler.', pasta: 'Yeni cıvata bir daha kaynamasın.' }, t: { sabitK: 'Kuvvetli sabitleyici sürersen bir daha hiç sökemezsin.', levye: 'Kanırtacak bir şey yok, gövdeyi kırarsın.', eldivenI: 'Dönen matkap eldiveni kapar.', boruA: 'Cıvata yüzeyin altında, tutacak yeri yok.' } },
   disac: { is: 'Alüminyum gövdede bir yeni M8 diş açılacak, yalama olmuş bir diş kurtarılacak.', g: { gozluk: 'Talaş göze sıçrar.', kilavuz: 'Dişi bu açar. Üçü sırayla geçer.', helicoil: 'Yalama dişe çelik yay takılır.', kumpas: 'Matkap çapı ve havşa ölçülür.', cekicD: 'Yayın dili zımbayla kırılır.' }, t: { pafta: 'Pafta dış diş açar, yani cıvatanın üstüne. Burada iç diş gerekiyor.', teflon: 'Yalama dişi bant kurtarmaz.', sabitK: 'Yapıştırıcı diş yerine geçmez.', eldivenI: 'Dönen matkap eldiveni kapar.' } },

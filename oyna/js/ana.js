@@ -1,19 +1,19 @@
 /* Bakımcı Simülatör: açılış, ana döngü, etkileşim */
-import { BOYUT } from './paketler.js';
-import { THREE, $, scene, camera, renderer, U, K, KIS, KART, AYAR, KALITE, CANLI, DURUM, YUK, clamp, lerp, damp, uzak, kayit, canvas, paketYukle, paketAc, WEB } from './cekirdek.js';
-import { gokYukle, gokGuncelle, golgeAyar, yagmurCiz, ISIK, HAVA, havaSec } from './gok.js';
-import { araziKur, agacKur, agacGuncelle, cimenKur, cimenGuncelle, denizMat, zeminHY } from './arazi.js';
-import { sehirKur, esyaKur, sinyalGuncelle, sehirGuncelle, GOKP, TESIS } from './sehir.js';
-import { boyutla, kareCiz, EFEKT, gpuMs } from './efekt.js';
-import { girisKur, oyuncuKur, OY, TUS, FARE, DOKUN, oyuncuGuncelle, kameraGuncelle, bin, in_, arabaYakin, kameraKilitle, kameraBirak, KAM, tusBas, olayDinle, suHaber } from './oyuncu.js';
-import { derle, dunyaGuncelle } from './derle.js'; import { arabaKur, arabaKoy, ARABA, RENK, trafikKur, trafikGuncelle, cagir } from './araba.js';
-import { yayaKur, yayaGuncelle, npcGuncelle, NPC } from './kisi.js';
-import { parcaGuncelle } from './parca.js'; import { aracIsik } from './aracgovde.js'; import { SES } from './ses.js';
-import { tesisYukle, tesisGuncelle, TES, HOL, ADLAR, HY, icEnv, ustEkle, nok, icteKalsin, girisYeri } from './tesis.js';
-import { UI, KAY, kaydet, bildir, altyazi, altyaziSil, ipucu, hedef, yerYaz, seviyeYaz, puan, gpsKur, ISARET, menuAc, menuKapat, MENU, arayuzGuncelle, pano, haritaYenile, PANOKAPA, SV, FABRIKA, YERET, kartUyari, tamEkran } from './arayuz.js';
-import { gorevKur, gorevGuncelle, gorevBasla, gorevBirak, ETK, isVar } from './gorev.js';
-import { atolyeKur } from './atolye.js'; import './tez_a.js'; import './tez_b.js'; import './tez_c.js'; import './tez_d.js'; import './tez_y.js'; import './tez_z.js'; import './tez_u.js'; import './tez_v.js'; import './anlatim.js'; import './malzeme.js'; import './hazirlik.js'; import './usta.js'; import './elisi.js'; import './anlatim_el.js'; import './hazveri_el.js'; import './usta_a.js'; import './tez_e.js'; import './tez_f.js'; import './tez_g.js'; import './yardim.js'; import { sehpaKur, sehpaKare } from './parcalar.js'; import './defter.js'; import { egitimKur } from './egitim.js'; import { arizaKur, arizaKare, arizaBaslat, arizaBirak, arizaListe } from './ariza.js';
-import { osbKur, osbGuncelle } from './osb.js'; import './disar.js';
+import { BOYUT } from './paketler.js?718ea4e';
+import { THREE, $, scene, camera, renderer, U, K, KIS, KART, AYAR, KALITE, CANLI, DURUM, YUK, clamp, lerp, damp, uzak, kayit, canvas, paketYukle, paketAc, WEB } from './cekirdek.js?718ea4e';
+import { gokYukle, gokGuncelle, golgeAyar, yagmurCiz, ISIK, HAVA, havaSec } from './gok.js?718ea4e';
+import { araziKur, agacKur, agacGuncelle, cimenKur, cimenGuncelle, denizMat, zeminHY } from './arazi.js?718ea4e';
+import { sehirKur, esyaKur, sinyalGuncelle, sehirGuncelle, GOKP, TESIS } from './sehir.js?718ea4e';
+import { boyutla, kareCiz, EFEKT, gpuMs } from './efekt.js?718ea4e';
+import { girisKur, oyuncuKur, OY, TUS, FARE, DOKUN, oyuncuGuncelle, kameraGuncelle, bin, in_, arabaYakin, kameraKilitle, kameraBirak, KAM, tusBas, olayDinle, suHaber } from './oyuncu.js?718ea4e';
+import { derle, dunyaGuncelle } from './derle.js?718ea4e'; import { arabaKur, arabaKoy, ARABA, RENK, trafikKur, trafikGuncelle, cagir } from './araba.js?718ea4e';
+import { yayaKur, yayaGuncelle, npcGuncelle, NPC } from './kisi.js?718ea4e';
+import { parcaGuncelle } from './parca.js?718ea4e'; import { aracIsik } from './aracgovde.js?718ea4e'; import { SES } from './ses.js?718ea4e';
+import { tesisYukle, tesisGuncelle, TES, HOL, ADLAR, HY, icEnv, ustEkle, nok, icteKalsin, girisYeri } from './tesis.js?718ea4e';
+import { UI, KAY, kaydet, bildir, altyazi, altyaziSil, ipucu, hedef, yerYaz, seviyeYaz, puan, gpsKur, ISARET, menuAc, menuKapat, MENU, arayuzGuncelle, pano, haritaYenile, PANOKAPA, SV, FABRIKA, YERET, kartUyari, tamEkran } from './arayuz.js?718ea4e';
+import { gorevKur, gorevGuncelle, gorevBasla, gorevBirak, ETK, isVar } from './gorev.js?718ea4e';
+import { atolyeKur } from './atolye.js?718ea4e'; import './tez_a.js?718ea4e'; import './tez_b.js?718ea4e'; import './tez_c.js?718ea4e'; import './tez_d.js?718ea4e'; import './tez_y.js?718ea4e'; import './tez_z.js?718ea4e'; import './tez_u.js?718ea4e'; import './tez_v.js?718ea4e'; import './anlatim.js?718ea4e'; import './malzeme.js?718ea4e'; import './hazirlik.js?718ea4e'; import './usta.js?718ea4e'; import './elisi.js?718ea4e'; import './anlatim_el.js?718ea4e'; import './hazveri_el.js?718ea4e'; import './usta_a.js?718ea4e'; import './tez_e.js?718ea4e'; import './tez_f.js?718ea4e'; import './tez_g.js?718ea4e'; import './yardim.js?718ea4e'; import { sehpaKur, sehpaKare } from './parcalar.js?718ea4e'; import './defter.js?718ea4e'; import { egitimKur } from './egitim.js?718ea4e'; import { arizaKur, arizaKare, arizaBaslat, arizaBirak, arizaListe } from './ariza.js?718ea4e';
+import { osbKur, osbGuncelle } from './osb.js?718ea4e'; import './disar.js?718ea4e';
 const HATA = window.HATA = []; addEventListener('error', e => HATA.push(e.message + ' ' + (e.filename || '') + ':' + e.lineno)); addEventListener('unhandledrejection', e => HATA.push('' + (e.reason?.stack || e.reason)));
 const SIRA = ['yardim', 'sise']; // sonradan yüklenen tesisler
 const Q = new URLSearchParams(location.search), DENEME = Q.has('deneme');

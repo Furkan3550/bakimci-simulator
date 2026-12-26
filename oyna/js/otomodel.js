@@ -1,6 +1,6 @@
 /* DİO: oyuncunun arabası. Özgün gövde (work/arac), malzemeler, canlı göstergeler */
-import { THREE, glb, ozel, clamp, damp, K } from './cekirdek.js';
-import { AR } from './fizik.js';
+import { THREE, glb, ozel, clamp, damp, K } from './cekirdek.js?718ea4e';
+import { AR } from './fizik.js?718ea4e';
 const PI = Math.PI, h0 = AR.h0;
 const tv = (w, h, f, srgb = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); f(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; t.c = c; t.g = g; return t; };
 const OP = 'varying vec3 vOP;varying vec3 vON;';

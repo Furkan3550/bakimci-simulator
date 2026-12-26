@@ -1,8 +1,8 @@
 /* El işleri tezgâhı 2: O-ring, segman ve kama, hortum ve rakor. */
-import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js'; import { SES } from './ses.js';
-import { S, tezgah, mz, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, gosterge, uyar, hata } from './atolye.js'; import { n3, sor, vir, sec, kar } from './tez_ortak.js';
-import { malz3Kur, kume3, yer, kut, silS, tor, halka, bor, lev, yuvS, dis, alti, yaz, yazX, yazY, civata, imbus, segman, kama, ML } from './malz3b.js'; import { rakorDuz, hortumMak, egeA, segmanP, kombine } from './malz3c.js';
-import { Z, BX, P3, altlik, siraIs, cevir, spr, cekicK, cekicVur, kam, tepsiK, manoK, kopukK, kkdU, anahX } from './el_ortak.js';
+import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js?718ea4e'; import { SES } from './ses.js?718ea4e';
+import { S, tezgah, mz, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, gosterge, uyar, hata } from './atolye.js?718ea4e'; import { n3, sor, vir, sec, kar } from './tez_ortak.js?718ea4e';
+import { malz3Kur, kume3, yer, kut, silS, tor, halka, bor, lev, yuvS, dis, alti, yaz, yazX, yazY, civata, imbus, segman, kama, ML } from './malz3b.js?718ea4e'; import { rakorDuz, hortumMak, egeA, segmanP, kombine } from './malz3c.js?718ea4e';
+import { Z, BX, P3, altlik, siraIs, cevir, spr, cekicK, cekicVur, kam, tepsiK, manoK, kopukK, kkdU, anahX } from './el_ortak.js?718ea4e';
 const PI = Math.PI, C = Math.cos, N = Math.sin;
 /* ================= O-RING ================= */
 const AKIS = [{ a: 'Hidrolik yağ, 60 °C', L: [['NBR (siyah)', 1], ['EPDM (siyah, mor noktalı)', 0, 'EPDM yağda şişer, hamur gibi olur. Yağın olduğu yere hiç takılmaz.'], ['Silikon (kırmızı)', 0, 'Silikon yırtılgandır, basınca dayanmaz. Ambalaj fabrikasında da yasaktır.']] }, { a: 'Kızgın yağ, 150 °C', L: [['FKM (kahverengi)', 1], ['NBR (siyah)', 0, 'NBR 100 °C üstünde sertleşir ve çatlar. Bir ayda yeniden kaçırır.'], ['EPDM (siyah, mor noktalı)', 0, 'EPDM yağda şişer, hamur gibi olur.']] }, { a: 'Buhar ve sıcak su, 130 °C', L: [['EPDM (siyah, mor noktalı)', 1], ['NBR (siyah)', 0, 'NBR 100 °C üstünde sertleşir ve çatlar.'], ['FKM (kahverengi)', 0, 'FKM kuru sıcağa dayanır ama buharda çözülür.']] }];

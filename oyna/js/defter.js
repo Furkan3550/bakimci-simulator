@@ -1,5 +1,5 @@
 /* Staj defteri: program, arıza kayıtları, sözlük, alet rehberi. İşler sayfasına arıza bölümü. */
-import { AYAR, kayit, $ } from './cekirdek.js'; import { KAY, kaydet, ICERIK, menuAc, menuKapat, MENU, SV, UI } from './arayuz.js'; import { SOZLUK } from './sozluk.js'; import { PARCA } from './parcalar.js'; import { TZ } from './atolye.js'; import { arizaBaslat, arizaBirak, arizaListe, AKTIF } from './ariza.js'; import { SES } from './ses.js'; import { planSayfa, makineSayfa } from './plan.js'; import { KAT, KATL } from './malzveri.js';
+import { AYAR, kayit, $ } from './cekirdek.js?718ea4e'; import { KAY, kaydet, ICERIK, menuAc, menuKapat, MENU, SV, UI } from './arayuz.js?718ea4e'; import { SOZLUK } from './sozluk.js?718ea4e'; import { PARCA } from './parcalar.js?718ea4e'; import { TZ } from './atolye.js?718ea4e'; import { arizaBaslat, arizaBirak, arizaListe, AKTIF } from './ariza.js?718ea4e'; import { SES } from './ses.js?718ea4e'; import { planSayfa, makineSayfa } from './plan.js?718ea4e'; import { KAT, KATL } from './malzveri.js?718ea4e';
 /* t: tezgâh, i: iş, p: parça sehpası, a: arıza sayısı, m: malzeme rafı */
 export const PROGRAM = [
   { ad: 'Önce can: iş güvenliği', ne: 'Bakımcı kapalı makinenin içine girer. Kilit ve etiket olmadan hiçbir işe başlanmaz.', L: [['i', 'ilkgun', 'Stajın ilk günü'], ['i', 'loto', 'Kilitleme ve etiketleme']] },
