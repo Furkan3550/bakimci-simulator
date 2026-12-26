@@ -1,6 +1,6 @@
 /* Sahne derleme: sabit parçaları 130 m'lik hücrelere bölüp malzemeye göre birleştirir, örnekleri hücrelere ayırır,
    küçük parçaları uzakta gizler. Görünüş aynı kalır; çizim çağrısı ve üçgen sayısı düşer. */
-import { THREE, scene, camera, renderer, K } from './cekirdek.js?718ea4e';
+import { THREE, scene, camera, renderer, K } from './cekirdek.js?1c6ffad';
 const HC = 130, OF = 325, hno = v => Math.floor((v + OF) / HC), bno = v => Math.floor((v + 520) / 260), V = THREE.Vector3; export const DUNYA = new THREE.Group(); DUNYA.name = 'dunya'; const L = [];
 const kaydol = (o, uz) => { o.matrixAutoUpdate = false; o.updateMatrix(); const s = new THREE.Sphere(); if (o.isInstancedMesh) { o.computeBoundingSphere(); s.copy(o.boundingSphere); } else { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); s.copy(o.geometry.boundingSphere).applyMatrix4(o.matrix); } DUNYA.add(o); L.push({ o, c: s.center, r: s.radius, uz }); };
 const uzOrnek = r => r < .5 ? 95 : r < 1.2 ? 150 : r < 2.6 ? 260 : r < 6 ? 480 : 0;

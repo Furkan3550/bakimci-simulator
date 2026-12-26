@@ -1,5 +1,5 @@
 /* Endüstriyel robotlar: ters kinematik, yumuşak yörünge, uç aletler */
-import { THREE, glb, clamp, lerp, yumusa } from './cekirdek.js?718ea4e';
+import { THREE, glb, clamp, lerp, yumusa } from './cekirdek.js?1c6ffad';
 const PI = Math.PI; const OL = { robot1: { a1: .3502, d1: .7502, L2: 1.2499, F: 1.49995, o: -.0551, f: .1925 }, robot2: { a1: .32, d1: .78, L2: 1.125, F: 1.1425, o: .2, f: .2 } };
 const RM = {}; const mal = (ad, tip, env) => { const k = tip + ad; if (RM[k]) return RM[k]; const boya = ad === 'robot_boya'; const m = new THREE.MeshStandardMaterial({ vertexColors: true, envMap: env, roughness: boya ? .36 : ad === 'robot_metal' ? .3 : .5, metalness: ad === 'robot_metal' ? .9 : .05, color: boya ? tip === 'robot1' ? 0xe0641a : 0xe6e0d2 : ad === 'robot_metal' ? 0xb8bdc0 : 0x2b2e31 }); return RM[k] = m; };
 export class Robot {

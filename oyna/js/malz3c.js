@@ -1,6 +1,6 @@
 /* Malzeme odasının 3B parçaları, ikinci bölüm: pnömatik, hidrolik, elektrik, sarf, el aletleri, koruyucular (mm) */
-import { THREE, clamp } from './cekirdek.js?718ea4e';
-import { ML, kume3, yer, yat, kut, silS, tor, halka, bor, kure, simit, lev, yol, yuvS, cokgen, alti, dis, yay, kesikHalka, yaz, yazY, yazS, yazX, yazH, civata, imbus, somun, pul, rulman, soket, tup } from './malz3b.js?718ea4e';
+import { THREE, clamp } from './cekirdek.js?1c6ffad';
+import { ML, kume3, yer, yat, kut, silS, tor, halka, bor, kure, simit, lev, yol, yuvS, cokgen, alti, dis, yay, kesikHalka, yaz, yazY, yazS, yazX, yazH, civata, imbus, somun, pul, rulman, soket, tup } from './malz3b.js?1c6ffad';
 const V = THREE.Vector3, PI = Math.PI, c_ = Math.cos, s_ = Math.sin; const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, typeof m === 'string' ? ML[m] : m); o.position.set(x, y, z); o.castShadow = true; return o; };
 /* çokgeni köşelerini yuvarlayarak şekle çevir: [[x,y,r?]..] */
 export const yuvarla = (P, r = 2) => { const s = new THREE.Shape(), n = P.length; for (let i = 0; i < n; i++) { const a = P[(i + n - 1) % n], b = P[i], c = P[(i + 1) % n], q = b[2] ?? r, la = Math.hypot(a[0] - b[0], a[1] - b[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]), k = Math.min(q, la * .48, lc * .48), p1 = [b[0] + (a[0] - b[0]) / la * k, b[1] + (a[1] - b[1]) / la * k], p2 = [b[0] + (c[0] - b[0]) / lc * k, b[1] + (c[1] - b[1]) / lc * k]; i ? s.lineTo(...p1) : s.moveTo(...p1); s.quadraticCurveTo(b[0], b[1], ...p2); } s.closePath(); return s; };

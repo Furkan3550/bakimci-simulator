@@ -1,7 +1,7 @@
 /* Görüntü sonu işleme: HDR hedef, ortam gölgesi (AO), parlama, renk, hız bulanıklığı */
-import { THREE, renderer, scene, camera, U, K, KIS, AYAR, GURULTU, lerp, damp, DURUM } from './cekirdek.js?718ea4e';
-import { N8AOPass } from '../lib/N8AO.js?718ea4e';
-import { ISIK } from './gok.js?718ea4e'; import { matrisler } from './derle.js?718ea4e';
+import { THREE, renderer, scene, camera, U, K, KIS, AYAR, GURULTU, lerp, damp, DURUM } from './cekirdek.js?1c6ffad';
+import { N8AOPass } from '../lib/N8AO.js?1c6ffad';
+import { ISIK } from './gok.js?1c6ffad'; import { matrisler } from './derle.js?1c6ffad';
 const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const tk = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), tm = new THREE.Mesh(tri, null); tm.frustumCulled = false; const ts = new THREE.Scene(); ts.add(tm);
 const VS = 'varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}';
 const gec = (fs, un) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'varying vec2 u;' + fs, uniforms: un, depthTest: false, depthWrite: false, toneMapped: false });
@@ -21,12 +21,16 @@ let ana, anaK, aoP, aoH, bl = [], ldr, W = 0, H = 0; const AOK = {}; const siyah
 const HF = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
 /* tezgâh başında görüntü keskinleşir: ölçü aleti ve yazılar okunmalı. Her iki durumun kendi çözünürlük oranı saklanır. */
 export function netAc(v) { if (!!EFEKT.net === !!v) return; const o = EFEKT.olcek || 1; EFEKT.net = v ? 1 : 0; if (v) EFEKT.olD = o; else EFEKT.olT = o; EFEKT.olcek = (v ? EFEKT.olT : EFEKT.olD) ?? 1; boyutla(); }
-export function boyutla() {
-  const q = K(), k = EFEKT.net ? { ...q, dpr: Math.max(q.dpr, KIS.n > 2 ? 1 : 1.25), msaa: Math.max(q.msaa, KIS.n > 1 ? 0 : AYAR.kalite === 'dusuk' || KIS.n ? 2 : 4) } : q, w = innerWidth, h = innerHeight, dpr = Math.min(devicePixelRatio || 1, k.dpr) * (EFEKT.olcek || 1); renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); W = Math.floor(w * dpr); H = Math.floor(h * dpr); camera.aspect = w / h; camera.updateProjectionMatrix();
+/* tezgâhta küçük parçalar: geniş yarıçap lekelenir, dar yarıçap parçanın dibini gölgeler */
+function aoAyar(q) { const c = q.configuration; c.aoRadius = EFEKT.net ? .085 : 1.15; c.distanceFalloff = EFEKT.net ? .5 : .6; c.intensity = EFEKT.net ? 2.6 : 2.1; }
+let ANH = ''; export function boyutla() {
+  const q = K(), k = EFEKT.net ? { ...q, dpr: Math.max(q.dpr, KIS.n > 2 ? 1 : 1.25), msaa: Math.max(q.msaa, KIS.n > 1 ? 0 : AYAR.kalite === 'dusuk' || KIS.n ? 2 : 4) } : q, w = innerWidth, h = innerHeight, dpr = Math.min(devicePixelRatio || 1, k.dpr) * (EFEKT.olcek || 1); const yarim = k.ao && AYAR.kalite !== 'ultra' && !(EFEKT.net && AYAR.kalite === 'yuksek' && !KIS.n), ah = k.ao ? (yarim ? 'y' : 't') : '';
+  /* boyut ve örnek sayısı aynıysa hedefler yeniden kurulmaz: kurmak zayıf kartta 0,1-0,2 sn donma demek */ const anh = [w, h, dpr.toFixed(3), k.msaa, ah, +!!k.bloom].join(); if (anh === ANH && ana) { if (aoP) aoAyar(aoP); return; } ANH = anh;
+  renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); W = Math.floor(w * dpr); H = Math.floor(h * dpr); camera.aspect = w / h; camera.updateProjectionMatrix();
   /* eski hedefler atılır (büyütme hedefleri y2 dahil): atılmazsa her tezgâh açılışında ekran belleği dolar */ [anaK, aoH, ldr, ...bl, ...bl.map(t => t.y2)].forEach(t => t && t.dispose()); bl = []; aoH = anaK = null;
   /* Ortam gölgesi geçişi bir kez kurulur, sonra yalnız boyutu değişir: her seferinde yenisini kurmak hem belleği dolduruyor hem gölgelendiriciyi yeniden derletiyordu. Yarım ve tam çözünürlük için birer tane durur. */
-  const yarim = k.ao && AYAR.kalite !== 'ultra' && !(EFEKT.net && AYAR.kalite === 'yuksek' && !KIS.n), ah = k.ao ? (yarim ? 'y' : 't') : ''; for (const h in AOK) if (h !== ah && AOK[h].width > 8) AOK[h].setSize(8, 8);
-  if (k.ao) { let q = AOK[ah]; if (!q) { q = AOK[ah] = new N8AOPass(scene, camera, W, H); const c = q.configuration; c.autoRenderBeauty = false; /* saydamlar için sahneyi ikinci kez (ışıksız) çizdiriyordu: bütün malzemeler her karede yeniden kuruluyordu */ q.autoDetectTransparency = false; c.transparencyAware = false; c.halfRes = yarim; c.depthAwareUpsampling = true; c.gammaCorrection = false; c.aoSamples = 12; c.denoiseSamples = 6; c.denoiseRadius = 8; c.screenSpaceRadius = false; c.color = new THREE.Color(0, 0, 0); } const c = q.configuration; /* tezgâhta küçük parçalar: geniş yarıçap lekelenir, dar yarıçap parçanın dibini gölgeler */ c.aoRadius = EFEKT.net ? .085 : 1.15; c.distanceFalloff = EFEKT.net ? .5 : .6; c.intensity = EFEKT.net ? 2.6 : 2.1; if (q.width !== W || q.height !== H) q.setSize(W, H); const b = q.beautyRenderTarget; if (b.samples !== k.msaa) { b.samples = k.msaa; b.dispose(); } aoP = q; ana = b; aoH = new THREE.WebGLRenderTarget(W, H, HF); } else aoP = null;
+  for (const h in AOK) if (h !== ah && AOK[h].width > 8) AOK[h].setSize(8, 8);
+  if (k.ao) { let q = AOK[ah]; if (!q) { q = AOK[ah] = new N8AOPass(scene, camera, W, H); const c = q.configuration; c.autoRenderBeauty = false; /* saydamlar için sahneyi ikinci kez (ışıksız) çizdiriyordu: bütün malzemeler her karede yeniden kuruluyordu */ q.autoDetectTransparency = false; c.transparencyAware = false; c.halfRes = yarim; c.depthAwareUpsampling = true; c.gammaCorrection = false; c.aoSamples = 12; c.denoiseSamples = 6; c.denoiseRadius = 8; c.screenSpaceRadius = false; c.color = new THREE.Color(0, 0, 0); } aoAyar(q); if (q.width !== W || q.height !== H) q.setSize(W, H); const b = q.beautyRenderTarget; if (b.samples !== k.msaa) { b.samples = k.msaa; b.dispose(); } aoP = q; ana = b; aoH = new THREE.WebGLRenderTarget(W, H, HF); } else aoP = null;
   if (!k.ao) ana = anaK = new THREE.WebGLRenderTarget(W, H, { ...HF, depthBuffer: true, samples: k.msaa });
   if (k.bloom) { let a = W, b = H; for (let i = 0; i < 6; i++) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); bl.push(new THREE.WebGLRenderTarget(a, b, HF)); } }
   if (!k.msaa) ldr = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false }); else ldr = null;

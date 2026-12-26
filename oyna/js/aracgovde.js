@@ -1,5 +1,5 @@
 /* Trafik araçları: yan profilden üretilen, markasız gövdeler */
-import { THREE, birles, mat4, silG, duz, U } from './cekirdek.js?718ea4e';
+import { THREE, birles, mat4, silG, duz, U } from './cekirdek.js?1c6ffad';
 const T = [
   { w: 1.82, r: .33, ax: [-1.35, 1.42], g: .25, b: [[2.26, .34], [2.3, .6], [2.12, .78], [1.12, .95]], cab: [[1.12, .95], [.32, 1.42], [-.92, 1.46], [-1.68, 1.04]], back: [[-2.2, 1.0], [-2.3, .62], [-2.24, .34]] },
   { w: 1.98, r: .36, ax: [-1.55, 1.65], g: .27, van: 1, b: [[2.5, .38], [2.56, .78], [2.4, 1.05], [1.68, 1.2]], cab: [[1.68, 1.2], [.92, 2.02], [-2.42, 2.1], [-2.52, 1.9]], back: [[-2.55, .9], [-2.52, .38]] },

@@ -1,7 +1,7 @@
 /* VARDİYA – çekirdek: çizici, ortak gölgelendirici eklentileri, malzemeler, yardımcılar */
-import * as THREE from '../lib/three.module.min.js?718ea4e';
-import { GLTFLoader } from '../lib/GLTFLoader.js?718ea4e';
-import { BOYUT, SURUM } from './paketler.js?718ea4e';
+import * as THREE from '../lib/three.module.min.js?1c6ffad';
+import { GLTFLoader } from '../lib/GLTFLoader.js?1c6ffad';
+import { BOYUT, SURUM } from './paketler.js?1c6ffad';
 export { THREE };
 
 /* ---------- küçük yardımcılar ---------- */

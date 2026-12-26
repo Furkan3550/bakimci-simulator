@@ -1,6 +1,6 @@
 /* Malzeme odasının 3B parçaları, üçüncü bölüm: ambalaj makinesi parçaları ve işe özel aletler (mm) */
-import { THREE } from './cekirdek.js?718ea4e'; import { mz } from './atolye.js?718ea4e';
-import { ML, kume3, yer, yat, kut, silS, tor, halka, bor, kure, simit, lev, yol, alti, dis, yay, kesikHalka, yaz, yazY, yazS, yazX, yazH } from './malz3b.js?718ea4e'; import { yuvarla, kolS, manom, eldivenK } from './malz3c.js?718ea4e';
+import { THREE } from './cekirdek.js?1c6ffad'; import { mz } from './atolye.js?1c6ffad';
+import { ML, kume3, yer, yat, kut, silS, tor, halka, bor, kure, simit, lev, yol, alti, dis, yay, kesikHalka, yaz, yazY, yazS, yazX, yazH } from './malz3b.js?1c6ffad'; import { yuvarla, kolS, manom, eldivenK } from './malz3c.js?1c6ffad';
 const V = THREE.Vector3, PI = Math.PI, c_ = Math.cos, s_ = Math.sin; const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, typeof m === 'string' ? ML[m] : m); o.position.set(x, y, z); o.castShadow = true; return o; };
 /* yol boyunca dik duran ince şerit: P [[x,y]..], z0..z1 */
 const serit = (P, z0, z1, m) => { const Q = [], I = []; P.forEach((p, i) => { Q.push(p[0], p[1], z0, p[0], p[1], z1); if (i) { const k = i * 2; I.push(k - 2, k, k - 1, k - 1, k, k + 1); } }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Q, 3)); g.setIndex(I); g.computeVertexNormals(); return mesh(g, m); };
