@@ -1,8 +1,8 @@
 /* İşler (isteğe bağlı) ve "incele" kartları. Ortak araçlar: pano adımları, soru, 3B dokunma noktaları, çizim. */
-import { THREE, $, scene, camera, DURUM, clamp, lerp, damp, uzak, rasgele } from './cekirdek.js?1c6ffad';
-import { OY, kameraKilitle, kameraBirak, KAM } from './oyuncu.js?1c6ffad'; import { SES } from './ses.js?1c6ffad';
-import { TES, HY, nok, ADLAR, HOL, EKG, TESK, girisYeri, ADE } from './tesis.js?1c6ffad';
-import { UI, KAY, kaydet, pano, bildir, altyazi, altyaziSil, hedef, puan, gpsKur, ISARET, kac, PANOKAPA } from './arayuz.js?1c6ffad';
+import { THREE, $, scene, camera, DURUM, clamp, lerp, damp, uzak, rasgele } from './cekirdek.js?216f988';
+import { OY, kameraKilitle, kameraBirak, KAM } from './oyuncu.js?216f988'; import { SES } from './ses.js?216f988';
+import { TES, HY, nok, ADLAR, HOL, EKG, TESK, girisYeri, ADE } from './tesis.js?216f988';
+import { UI, KAY, kaydet, pano, bildir, altyazi, altyaziSil, hedef, puan, gpsKur, ISARET, kac, PANOKAPA } from './arayuz.js?216f988';
 export const ETK = [], GOREV = []; export const tanim = g => GOREV.push(g);
 export const INC = []; // incele kartları: {tesis,nokta,ad,m:[...],kam}
 let akt = null, IPT = null;
@@ -39,7 +39,7 @@ async function calistir(g) {
 }
 export const isVar = () => !!akt;
 export async function gorevKur() {
-  await import('./isler.js?1c6ffad'); { const s = q => ({ ilkgun: 0, loto: 1, tur: 2 })[q.id] ?? (q.tesis === 'ambalaj' ? 3 : q.tesis === 'sise' ? 4 : 5); UI.gorevler = GOREV.map((q, i) => [s(q) * 100 + i, q]).sort((a, b) => a[0] - b[0]).map(x => x[1]); } for (const g of GOREV) if (g.yerXZ) { const [x, z, y] = g.yerXZ(); ETK.push({ x, z, y, r: 2.4, metin: g.ad, fn: () => { akt = { g }; UI.aktif = g.id; calistir(g); } }); }
+  await import('./isler.js?216f988'); { const s = q => ({ ilkgun: 0, loto: 1, tur: 2 })[q.id] ?? (q.tesis === 'ambalaj' ? 3 : q.tesis === 'sise' ? 4 : 5); UI.gorevler = GOREV.map((q, i) => [s(q) * 100 + i, q]).sort((a, b) => a[0] - b[0]).map(x => x[1]); } for (const g of GOREV) if (g.yerXZ) { const [x, z, y] = g.yerXZ(); ETK.push({ x, z, y, r: 2.4, metin: g.ad, fn: () => { akt = { g }; UI.aktif = g.id; calistir(g); } }); }
   for (const id in ADLAR) { const es = TESK[id]; TESK[id] = T => { es?.(T); const nl = {}; for (const g of GOREV) if (g.tesis === id) (nl[g.nokta] = nl[g.nokta] || []).push(g); for (const nk in nl) { const n = T.noktalar[nk], L = nl[nk], acik = () => L.filter(g => !g.kosul || g.kosul()); if (!n) { console.warn('nokta yok', id, nk); continue; } const bas = g => { akt = { g }; UI.aktif = g.id; calistir(g); }; ETK.push({ x: n.x, y: n.y > 1.2 && Math.abs(n.y - HY) < 2 ? HY : n.y, z: n.z, r: L[0].r || 1.7, metin: () => { const a = acik(); return a.length > 1 ? `Buradaki işler (${a.length})` : 'İş: ' + a[0].ad; }, kosul: () => acik().length > 0, fn: async () => { const a = acik(); const s = a.find(g => akt?.g === g); if (a.length === 1 || s) return bas(s || a[0]); try { OY.kilitli = true; const i = await adim('Buradaki işler', 'Hangisini yapmak istersin?', a.map(g => (KAY.bitti[g.id] ? '✓ ' : '') + g.ad)); temizle(); bas(a[i]); } catch (e) { if (!(e instanceof Iptal)) console.error(e); } } }); } for (const k of INC) if (k.tesis === id) { const n = T.noktalar[k.nokta]; if (!n) { console.warn('nokta yok', id, k.nokta); continue; } ETK.push({ x: n.x + (k.dx || 0), y: n.y, z: n.z + (k.dz || 0), r: k.r || 1.9, metin: 'İncele: ' + k.ad, kosul: () => !GOREV.some(g => g.tesis === id && g.nokta === k.nokta && akt?.g === g), fn: () => incele(k, n) }); } }; if (TES[id]?.hazir) { const f = TESK[id]; TESK[id] = null; f(TES[id]); } }
 }
 async function incele(k, n) { try { if (k.kam) { const T = TES[k.tesis]; const [p, h] = k.kam; bakSerbest([T.x + p[0], HY + p[1], T.z + p[2]], [T.x + h[0], HY + h[1], T.z + h[2]], k.kam[2] || 48); } else OY.kilitli = true; await adim(k.ad, k.m, ['Tamam']); if (!KAY.inc) KAY.inc = {}; const ky = k.tesis + k.nokta + k.ad; const ilk = !KAY.inc[ky]; KAY.inc[ky] = 1; kaydet(); temizle(); if (ilk) puan(8, 'İncelendi: ' + k.ad); } catch (e) { if (!(e instanceof Iptal)) console.error(e); } }

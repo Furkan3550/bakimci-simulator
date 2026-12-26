@@ -1,6 +1,6 @@
 /* İnsanlar: hareket yakalama animasyonlu, gerçek ölçülü karakterler */
-import { THREE, scene, glb, json, ikili, clamp, lerp, damp, canli, uzak, DURUM, U, K, rasgele, aciFark } from './cekirdek.js?1c6ffad';
-import * as SK from '../lib/SkeletonUtils.js?1c6ffad';
+import { THREE, scene, glb, json, ikili, clamp, lerp, damp, canli, uzak, DURUM, U, K, rasgele, aciFark } from './cekirdek.js?216f988';
+import * as SK from '../lib/SkeletonUtils.js?216f988';
 export const KLIP = {}; const MODEL = {}; let AB;
 export async function klipYukle() {
   const [h, b] = await Promise.all([json('anim.json'), ikili('anim.bin')]); const ad = s => s.replace(/\s/g, '_'), B = ['Bip01', ...h.bones.map(ad)], F = h.fingers.map(ad), nb = B.length; AB = h;
@@ -35,7 +35,7 @@ export function uzuvIK(a, b, c, hedef, kutup) { a.getWorldPosition(_A); b.getWor
 export function eleAl(k, nesne, el = 'R', kon = [8, 0, 3], don = [0, 0, 0]) { const b = k.k[el + '_Hand']; if (!b) return; nesne.scale.setScalar(100); nesne.position.set(...kon); nesne.rotation.set(...don); b.add(nesne); return nesne; }
 
 /* ---------- yayalar ---------- */
-import { BLOK, zeminH } from './arazi.js?1c6ffad';
+import { BLOK, zeminH } from './arazi.js?216f988';
 const R = rasgele(77); export const YAYA = [], NPC = [];
 export async function yayaKur() {
   const n = K().yaya, M = await Promise.all(['e1', 'e2', 'e3', 'e4', 'k1', 'k2', 'k3'].map(modelYukle)); for (const y of YAYA) scene.remove(y.p.kok); YAYA.length = 0;

@@ -1,6 +1,6 @@
 /* Malzeme odasının 3B parçaları. Ölçüler gerçek (yazım mm, çıktı metre), z yukarı, parça masaya oturmuş durumda.
    Kurucular hem malzeme masasında hem el işleri tezgâhlarında kullanılır. */
-import { THREE, clamp } from './cekirdek.js?1c6ffad'; import { mz, sil, torna, boru } from './atolye.js?1c6ffad'; import { mergeGeometries } from '../lib/BufferGeometryUtils.js?1c6ffad';
+import { THREE, clamp } from './cekirdek.js?216f988'; import { mz, sil, torna, boru } from './atolye.js?216f988'; import { mergeGeometries } from '../lib/BufferGeometryUtils.js?216f988';
 const V = THREE.Vector3, PI = Math.PI, c_ = Math.cos, s_ = Math.sin;
 /* ---------- malzemeler ---------- */
 export const ML = {}; export function malz3Kur() { if (ML.celik) return ML; const y = (a, c, r, m, o) => { ML[a] = mz(c, r, m, o); ML[a].name = a; };

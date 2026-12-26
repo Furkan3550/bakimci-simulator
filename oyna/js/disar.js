@@ -1,8 +1,8 @@
 /* Tesislerin dış cephesi, avlusu, tabelası */
-import { THREE, scene, Kit, kutuG, katiEkle, duz, rasgele, DURUM } from './cekirdek.js?1c6ffad';
-import { BLOK, CIMSIZ, YUKSELTI } from './arazi.js?1c6ffad';
-import { M, CE, M_VITRIN, REN, TESIS, bina, tabela, esyaKoy, M_CIZGI, ag } from './sehir.js?1c6ffad';
-import { duvarMal, TESK, HY, disKopya, TES } from './tesis.js?1c6ffad'; import { ARACT, aracGovde } from './aracgovde.js?1c6ffad';
+import { THREE, scene, Kit, kutuG, katiEkle, duz, rasgele, DURUM } from './cekirdek.js?216f988';
+import { BLOK, CIMSIZ, YUKSELTI } from './arazi.js?216f988';
+import { M, CE, M_VITRIN, REN, TESIS, bina, tabela, esyaKoy, M_CIZGI, ag } from './sehir.js?216f988';
+import { duvarMal, TESK, HY, disKopya, TES } from './tesis.js?216f988'; import { ARACT, aracGovde } from './aracgovde.js?216f988';
 const PI = Math.PI, R = rasgele(91), DP = () => duvarMal('panel'), DB = () => duvarMal('beton');
 const camMavi = new THREE.MeshStandardMaterial({ color: 0x2f7f9c, roughness: .05, metalness: .72, vertexColors: true, envMapIntensity: 1.25 }); camMavi.defines.DIS = 1; const komp = duz({ roughness: .34, metalness: .12 }); komp.defines.DIS = 1; const griM = duz({ roughness: .38, metalness: .55 }); griM.defines.DIS = 1;
 const cz = (k, w, d, x, z, c = 0xf2f0e8, y = .012) => { const g = new THREE.PlaneGeometry(w, d); g.rotateX(-PI / 2); k.geo(M_CIZGI, g, x, y, z, c); };

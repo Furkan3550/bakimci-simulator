@@ -1,7 +1,7 @@
 /* Malzeme masası: parçayı, malzemeyi ve aleti eline al, tanı, nerede ve nasıl kullanıldığını öğren, sonra sınan */
-import { THREE, camera, clamp, lerp, damp, yumusa, DURUM, katiEkle } from './cekirdek.js?1c6ffad'; import { TES, HY, TESK, ustEkle } from './tesis.js?1c6ffad'; import { KAY, kaydet, puan, UI } from './arayuz.js?1c6ffad'; import { SES } from './ses.js?1c6ffad';
-import { S, tezgah, MT, mz, malKur, kume, kutu, elDinlen, altSil, dugme, secim, ipucu, uyar, FR, cerceve, dunya, q$, tezgahKapat } from './atolye.js?1c6ffad';
-import { MZ, KAT, KATL } from './malzveri.js?1c6ffad'; import { malz3Kur, bitir3, sil3, kut, silS, yaz, yazY, kume3, yer, lev, ML } from './malz3b.js?1c6ffad'; import { anlat, sus } from './anlatim.js?1c6ffad'; import { altinda } from './tez_ortak.js?1c6ffad';
+import { THREE, camera, clamp, lerp, damp, yumusa, DURUM, katiEkle } from './cekirdek.js?216f988'; import { TES, HY, TESK, ustEkle } from './tesis.js?216f988'; import { KAY, kaydet, puan, UI } from './arayuz.js?216f988'; import { SES } from './ses.js?216f988';
+import { S, tezgah, MT, mz, malKur, kume, kutu, elDinlen, altSil, dugme, secim, ipucu, uyar, FR, cerceve, dunya, q$, tezgahKapat } from './atolye.js?216f988';
+import { MZ, KAT, KATL } from './malzveri.js?216f988'; import { malz3Kur, bitir3, sil3, kut, silS, yaz, yazY, kume3, yer, lev, ML } from './malz3b.js?216f988'; import { anlat, sus } from './anlatim.js?216f988'; import { altinda } from './tez_ortak.js?216f988';
 const V = THREE.Vector3, PI = Math.PI, _v = new V(), Z0 = .926; const kac = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), kar = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 const D = { k: 'bag', id: null, rz: 0, rx: 0, h: 0, G: {}, sina: null, ust: null }; window.MLZ = D;
 /* parçayı kur: metre, tabanı z=0, ortalanmış; userData: b (boyutlar), L (en uzun kenar) */

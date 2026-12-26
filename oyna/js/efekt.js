@@ -1,7 +1,7 @@
 /* Görüntü sonu işleme: HDR hedef, ortam gölgesi (AO), parlama, renk, hız bulanıklığı */
-import { THREE, renderer, scene, camera, U, K, KIS, AYAR, GURULTU, lerp, damp, DURUM } from './cekirdek.js?1c6ffad';
-import { N8AOPass } from '../lib/N8AO.js?1c6ffad';
-import { ISIK } from './gok.js?1c6ffad'; import { matrisler } from './derle.js?1c6ffad';
+import { THREE, renderer, scene, camera, U, K, KIS, AYAR, GURULTU, lerp, damp, DURUM } from './cekirdek.js?216f988';
+import { N8AOPass } from '../lib/N8AO.js?216f988';
+import { ISIK } from './gok.js?216f988'; import { matrisler } from './derle.js?216f988';
 const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const tk = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), tm = new THREE.Mesh(tri, null); tm.frustumCulled = false; const ts = new THREE.Scene(); ts.add(tm);
 const VS = 'varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}';
 const gec = (fs, un) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'varying vec2 u;' + fs, uniforms: un, depthTest: false, depthWrite: false, toneMapped: false });

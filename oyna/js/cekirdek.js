@@ -1,7 +1,7 @@
 /* VARDİYA – çekirdek: çizici, ortak gölgelendirici eklentileri, malzemeler, yardımcılar */
-import * as THREE from '../lib/three.module.min.js?1c6ffad';
-import { GLTFLoader } from '../lib/GLTFLoader.js?1c6ffad';
-import { BOYUT, SURUM } from './paketler.js?1c6ffad';
+import * as THREE from '../lib/three.module.min.js?216f988';
+import { GLTFLoader } from '../lib/GLTFLoader.js?216f988';
+import { BOYUT, SURUM } from './paketler.js?216f988';
 export { THREE };
 
 /* ---------- küçük yardımcılar ---------- */
@@ -125,10 +125,10 @@ float lambaGolge(sampler2D h, vec2 sz, float guc, float uz, vec4 kc){
  #define LZ(d) (.05*uz/(uz-(d)*(uz-.05)))
  float zr=LZ(c.z); float a=ign(gl_FragCoord.xy)*6.2831853; mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a)); float r=.0011, e=zr*.0016+.0006, z=zr-e;
  #if TAP > 7
- float bs=0.,bn=0.; for(int i=0;i<7;i++){ float g=sqrt((float(i)+.5)/7.),w=float(i)*2.39996; float d=LZ(unpackRGBAToDepth(texture2D(h,c.xy+R*vec2(cos(w),sin(w))*g*.012))); if(d<z){ bs+=d; bn+=1.; } }
+ float bs=0.,bn=0.; for(int i=0;i<7;i++){ float g=sqrt((float(i)+.5)/7.),w=float(i)*2.39996; float d=LZ(unpackRGBAToDepth(textureLod(h,c.xy+R*vec2(cos(w),sin(w))*g*.012,0.))); if(d<z){ bs+=d; bn+=1.; } }
  if(bn<.5) return 1.; bs/=bn; r=clamp(.040*(zr-bs)/(bs*zr*1.37),.0007,.014);
  #endif
- float s=0.; for(int i=0;i<TAP;i++){ float g=sqrt((float(i)+.5)/float(TAP)),w=float(i)*2.39996; s+=step(z,LZ(unpackRGBAToDepth(texture2D(h,c.xy+R*vec2(cos(w),sin(w))*g*r)))); }
+ float s=0.; for(int i=0;i<TAP;i++){ float g=sqrt((float(i)+.5)/float(TAP)),w=float(i)*2.39996; s+=step(z,LZ(unpackRGBAToDepth(textureLod(h,c.xy+R*vec2(cos(w),sin(w))*g*r,0.)))); }
  return mix(1.,s/float(TAP),guc);
 }
 #endif
@@ -137,11 +137,11 @@ float yumGolge(sampler2D h, vec2 sz, vec3 c, float bias, float genis){
  float z=c.z+bias; vec2 tx=1./sz; float a=ign(gl_FragCoord.xy)*6.2831853; mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));
  float r=genis;
  #ifdef PCSS
- float bs=0.,bn=0.; for(int i=0;i<6;i++){ float g=(float(i)+.5)/6.; float w=float(i)*2.39996; vec2 o=R*vec2(cos(w),sin(w))*sqrt(g)*genis*2.6*tx; float d=unpackRGBAToDepth(texture2D(h,c.xy+o)); if(d<z){ bs+=d; bn+=1.; } }
+ float bs=0.,bn=0.; for(int i=0;i<6;i++){ float g=(float(i)+.5)/6.; float w=float(i)*2.39996; vec2 o=R*vec2(cos(w),sin(w))*sqrt(g)*genis*2.6*tx; float d=unpackRGBAToDepth(textureLod(h,c.xy+o,0.)); if(d<z){ bs+=d; bn+=1.; } }
  if(bn<.5) return 1.; r=clamp((z-bs/bn)*PCSS,.75,genis*2.6);
  #endif
- float s=0.; for(int i=0;i<4;i++){ float w=float(i)*1.5708+.6; s+=step(z,unpackRGBAToDepth(texture2D(h,c.xy+R*vec2(cos(w),sin(w))*r*tx))); } if(s<.5||s>3.5) return s*.25;
- s=0.; for(int i=0;i<TAP;i++){ float g=(float(i)+.5)/float(TAP); float w=float(i)*2.39996; vec2 o=R*vec2(cos(w),sin(w))*sqrt(g)*r*tx; s+=step(z,unpackRGBAToDepth(texture2D(h,c.xy+o))); }
+ float s=0.; for(int i=0;i<4;i++){ float w=float(i)*1.5708+.6; s+=step(z,unpackRGBAToDepth(textureLod(h,c.xy+R*vec2(cos(w),sin(w))*r*tx,0.))); } if(s<.5||s>3.5) return s*.25;
+ s=0.; for(int i=0;i<TAP;i++){ float g=(float(i)+.5)/float(TAP); float w=float(i)*2.39996; vec2 o=R*vec2(cos(w),sin(w))*sqrt(g)*r*tx; s+=step(z,unpackRGBAToDepth(textureLod(h,c.xy+o,0.))); }
  return s/float(TAP);
 }
 float kaskad(){
@@ -203,7 +203,7 @@ C.lights_fragment_maps = C.lights_fragment_maps.replace('vec3 lightMapIrradiance
   #ifdef USE_CLEARCOAT
    clearcoatRadiance*=yk;
   #endif
-  if(uUstA>.01){ vec4 uc=uUstM*vec4(vDW,1.); vec2 ue=abs(uc.xy-.5); if(max(ue.x,ue.y)<.49){ float g=0.; float a=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283; for(int i=0;i<8;i++){ float r=sqrt((float(i)+.5)/8.)*.016; float w=a+float(i)*2.4; float dd=unpackRGBAToDepth(texture2D(uUst,uc.xy+vec2(cos(w),sin(w))*r)); float fark=(uc.z-dd)*14.; g+=fark>.02?1./(1.+fark*1.1):0.; } irradiance*=1.-uUstA*g/8.; } }
+  if(uUstA>.01){ vec4 uc=uUstM*vec4(vDW,1.); vec2 ue=abs(uc.xy-.5); if(max(ue.x,ue.y)<.49){ float g=0.; float a=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283; for(int i=0;i<8;i++){ float r=sqrt((float(i)+.5)/8.)*.016; float w=a+float(i)*2.4; float dd=unpackRGBAToDepth(textureLod(uUst,uc.xy+vec2(cos(w),sin(w))*r,0.)); float fark=(uc.z-dd)*14.; g+=fark>.02?1./(1.+fark*1.1):0.; } irradiance*=1.-uUstA*g/8.; } }
  }
 #endif
 #if defined( RE_IndirectSpecular ) && defined( ISLAKLIK )
