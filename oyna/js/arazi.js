@@ -1,5 +1,5 @@
 /* Arazi, deniz, ağaçlar, çimen */
-import { THREE, scene, camera, U, K, clamp, lerp, yumusa, uzak, rasgele, doku, mal, ozel, glb, birles, mat4, katiEkle, canli, GURULTU, DURUM, silG, acGeo } from './cekirdek.js?216f988';
+import { THREE, scene, camera, U, K, clamp, lerp, yumusa, uzak, rasgele, doku, mal, ozel, glb, birles, mat4, katiEkle, canli, GURULTU, DURUM, silG, acGeo } from './cekirdek.js?a5088d4';
 export const YOLLAR = [-260, -130, 0, 130, 260], YG = 14, KENAR = 267, RUZGAR = { x: 0, z: -600 }, TEPE = 38, ISKELE = { x0: -7, x1: 7, z1: 372 }, SU = -1.5;
 export const BLOK = [-195, -65, 65, 195];
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };

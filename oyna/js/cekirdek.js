@@ -1,7 +1,7 @@
 /* VARDİYA – çekirdek: çizici, ortak gölgelendirici eklentileri, malzemeler, yardımcılar */
-import * as THREE from '../lib/three.module.min.js?216f988';
-import { GLTFLoader } from '../lib/GLTFLoader.js?216f988';
-import { BOYUT, SURUM } from './paketler.js?216f988';
+import * as THREE from '../lib/three.module.min.js?a5088d4';
+import { GLTFLoader } from '../lib/GLTFLoader.js?a5088d4';
+import { BOYUT, SURUM } from './paketler.js?a5088d4';
 export { THREE };
 
 /* ---------- küçük yardımcılar ---------- */
@@ -234,7 +234,7 @@ C.map_fragment = `
 #endif`;
 
 /* ---------- dokular ve malzeme kitaplığı ---------- */
-export const YUK = new THREE.LoadingManager();
+export const YUK = new THREE.LoadingManager(); /* bekleyen iş sayısı: hepsi bitmişse açılışta boşuna beklenmesin */ YUK.bekleyen = 0; { const b = YUK.itemStart, e = YUK.itemEnd; YUK.itemStart = u => { YUK.bekleyen++; b(u); }; YUK.itemEnd = u => { YUK.bekleyen--; e(u); if (YUK.bekleyen <= 0) YUK.bos?.(); }; }
 /* paketler: bütün dosyalar birkaç büyük dosyada gelir; deneme kipinde tek tek okunur */
 const PK = new Map(); export const PAKETLI = !new URLSearchParams(location.search).has('deneme');
 /* kendi sitesinde mi (GitHub Pages): paket adresine sürüm eklenir, eski dosya önbellekte kalmaz */

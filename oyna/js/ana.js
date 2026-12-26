@@ -1,19 +1,19 @@
 /* Bakımcı Simülatör: açılış, ana döngü, etkileşim */
-import { BOYUT } from './paketler.js?216f988';
-import { THREE, $, scene, camera, renderer, U, K, KIS, KART, AYAR, KALITE, CANLI, DURUM, YUK, clamp, lerp, damp, uzak, kayit, canvas, paketYukle, paketAc, WEB } from './cekirdek.js?216f988';
-import { gokYukle, gokGuncelle, golgeAyar, yagmurCiz, ISIK, HAVA, havaSec } from './gok.js?216f988';
-import { araziKur, agacKur, agacGuncelle, cimenKur, cimenGuncelle, denizMat, zeminHY } from './arazi.js?216f988';
-import { sehirKur, esyaKur, sinyalGuncelle, sehirGuncelle, GOKP, TESIS } from './sehir.js?216f988';
-import { boyutla, kareCiz, EFEKT, gpuMs } from './efekt.js?216f988';
-import { girisKur, oyuncuKur, OY, TUS, FARE, DOKUN, oyuncuGuncelle, kameraGuncelle, bin, in_, arabaYakin, kameraKilitle, kameraBirak, KAM, tusBas, olayDinle, suHaber } from './oyuncu.js?216f988';
-import { derle, dunyaGuncelle } from './derle.js?216f988'; import { arabaKur, arabaKoy, ARABA, RENK, trafikKur, trafikGuncelle, cagir } from './araba.js?216f988';
-import { yayaKur, yayaGuncelle, npcGuncelle, NPC } from './kisi.js?216f988';
-import { parcaGuncelle } from './parca.js?216f988'; import { aracIsik } from './aracgovde.js?216f988'; import { SES } from './ses.js?216f988';
-import { tesisYukle, tesisGuncelle, TES, HOL, ADLAR, HY, icEnv, ustEkle, nok, icteKalsin, girisYeri } from './tesis.js?216f988';
-import { UI, KAY, kaydet, bildir, altyazi, altyaziSil, ipucu, hedef, yerYaz, seviyeYaz, puan, gpsKur, ISARET, menuAc, menuKapat, MENU, arayuzGuncelle, pano, haritaYenile, PANOKAPA, SV, FABRIKA, YERET, kartUyari, tamEkran } from './arayuz.js?216f988';
-import { gorevKur, gorevGuncelle, gorevBasla, gorevBirak, ETK, isVar } from './gorev.js?216f988';
-import { atolyeKur, malKur, MT } from './atolye.js?216f988'; import { malz3Kur, ML } from './malz3b.js?216f988'; import './tez_a.js?216f988'; import './tez_b.js?216f988'; import './tez_c.js?216f988'; import './tez_d.js?216f988'; import './tez_y.js?216f988'; import './tez_z.js?216f988'; import './tez_u.js?216f988'; import './tez_v.js?216f988'; import './anlatim.js?216f988'; import './malzeme.js?216f988'; import './hazirlik.js?216f988'; import './usta.js?216f988'; import './elisi.js?216f988'; import './anlatim_el.js?216f988'; import './hazveri_el.js?216f988'; import './usta_a.js?216f988'; import './tez_e.js?216f988'; import './tez_f.js?216f988'; import './tez_g.js?216f988'; import './yardim.js?216f988'; import { sehpaKur, sehpaKare } from './parcalar.js?216f988'; import './defter.js?216f988'; import { egitimKur } from './egitim.js?216f988'; import { arizaKur, arizaKare, arizaBaslat, arizaBirak, arizaListe } from './ariza.js?216f988';
-import { osbKur, osbGuncelle } from './osb.js?216f988'; import './disar.js?216f988';
+import { BOYUT } from './paketler.js?a5088d4';
+import { THREE, $, scene, camera, renderer, U, K, KIS, KART, AYAR, KALITE, CANLI, DURUM, YUK, clamp, lerp, damp, uzak, kayit, canvas, paketYukle, paketAc, WEB } from './cekirdek.js?a5088d4';
+import { gokYukle, gokGuncelle, golgeAyar, yagmurCiz, ISIK, HAVA, havaSec } from './gok.js?a5088d4';
+import { araziKur, agacKur, agacGuncelle, cimenKur, cimenGuncelle, denizMat, zeminHY } from './arazi.js?a5088d4';
+import { sehirKur, esyaKur, sinyalGuncelle, sehirGuncelle, GOKP, TESIS } from './sehir.js?a5088d4';
+import { boyutla, kareCiz, EFEKT, gpuMs } from './efekt.js?a5088d4';
+import { girisKur, oyuncuKur, OY, TUS, FARE, DOKUN, oyuncuGuncelle, kameraGuncelle, bin, in_, arabaYakin, kameraKilitle, kameraBirak, KAM, tusBas, olayDinle, suHaber } from './oyuncu.js?a5088d4';
+import { derle, dunyaGuncelle } from './derle.js?a5088d4'; import { arabaKur, arabaKoy, ARABA, RENK, trafikKur, trafikGuncelle, cagir } from './araba.js?a5088d4';
+import { yayaKur, yayaGuncelle, npcGuncelle, NPC } from './kisi.js?a5088d4';
+import { parcaGuncelle } from './parca.js?a5088d4'; import { aracIsik } from './aracgovde.js?a5088d4'; import { SES } from './ses.js?a5088d4';
+import { tesisYukle, tesisGuncelle, TES, HOL, ADLAR, HY, icEnv, ustEkle, nok, icteKalsin, girisYeri } from './tesis.js?a5088d4';
+import { UI, KAY, kaydet, bildir, altyazi, altyaziSil, ipucu, hedef, yerYaz, seviyeYaz, puan, gpsKur, ISARET, menuAc, menuKapat, MENU, arayuzGuncelle, pano, haritaYenile, PANOKAPA, SV, FABRIKA, YERET, kartUyari, tamEkran } from './arayuz.js?a5088d4';
+import { gorevKur, gorevGuncelle, gorevBasla, gorevBirak, ETK, isVar } from './gorev.js?a5088d4';
+import { atolyeKur, malKur, MT } from './atolye.js?a5088d4'; import { malz3Kur, ML } from './malz3b.js?a5088d4'; import './tez_a.js?a5088d4'; import './tez_b.js?a5088d4'; import './tez_c.js?a5088d4'; import './tez_d.js?a5088d4'; import './tez_y.js?a5088d4'; import './tez_z.js?a5088d4'; import './tez_u.js?a5088d4'; import './tez_v.js?a5088d4'; import './anlatim.js?a5088d4'; import './malzeme.js?a5088d4'; import './hazirlik.js?a5088d4'; import './usta.js?a5088d4'; import './elisi.js?a5088d4'; import './anlatim_el.js?a5088d4'; import './hazveri_el.js?a5088d4'; import './usta_a.js?a5088d4'; import './tez_e.js?a5088d4'; import './tez_f.js?a5088d4'; import './tez_g.js?a5088d4'; import './yardim.js?a5088d4'; import { sehpaKur, sehpaKare } from './parcalar.js?a5088d4'; import './defter.js?a5088d4'; import { egitimKur } from './egitim.js?a5088d4'; import { arizaKur, arizaKare, arizaBaslat, arizaBirak, arizaListe } from './ariza.js?a5088d4';
+import { osbKur, osbGuncelle } from './osb.js?a5088d4'; import './disar.js?a5088d4';
 const HATA = window.HATA = []; addEventListener('error', e => HATA.push(e.message + ' ' + (e.filename || '') + ':' + e.lineno)); addEventListener('unhandledrejection', e => HATA.push('' + (e.reason?.stack || e.reason)));
 const SIRA = ['yardim', 'sise']; // sonradan yüklenen tesisler
 const Q = new URLSearchParams(location.search), DENEME = Q.has('deneme');
@@ -23,9 +23,9 @@ const yz = (y, ne) => { $('#yuk-cubuk').style.width = Math.round(y * 100) + '%';
 async function yukle() {
   $('#yuk-not').textContent = NOT[Math.floor(Math.random() * NOT.length)]; const nt = setInterval(() => $('#yuk-not').textContent = NOT[Math.floor(Math.random() * NOT.length)], 5200);
   yz(.02, 'Dosyalar indiriliyor'); { const P = ['dunya1', 'dunya2', 'kisi', 'ambalaj'], o = [0, 0, 0, 0], g = P.map(p => BOYUT[p] || 1), T = g.reduce((a, b) => a + b, 0); await Promise.all(P.map((p, i) => paketYukle(p, v => { o[i] = v; const n = o.reduce((s, q, k) => s + q * g[k], 0); yz(.02 + .58 * n / T, `Dosyalar indiriliyor: ${(n / 1048576).toFixed(0)} / ${(T / 1048576).toFixed(0)} MB`); }))); } paketAc(); yz(.62, 'Gökyüzü ve arazi'); await gokYukle(); araziKur(); await bir(); yz(.66, 'Yollar ve fabrikalar'); sehirKur(); osbKur(); await bir(); yz(.70, 'Ağaçlar ve eşyalar'); await Promise.all([agacKur(), esyaKur()]); cimenKur(); derle(); yz(.78, 'Karakter ve araba'); await Promise.all([oyuncuKur(), arabaKur(RENK[KAY.renk])]); yz(.84, 'Ambalaj Fabrikası'); await tesisYukle('ambalaj'); yz(.92, 'Çalışanlar ve trafik'); await yayaKur(); trafikKur(); await gorevKur(); atolyeKur(); sehpaKur(); arizaKur(); egitimKur(); derle(); golgeAyar(); boyutla(); yz(.96, 'Işıklar');
-  await Promise.race([new Promise(r => { let n = 0; const k = () => { n++; YUK.itemsTotal, r(); }; YUK.onLoad = k; }), new Promise(r => setTimeout(r, 6000))]); if (!DENEME) try { await isit(gorunen(), 'A', true); } catch (e) { console.warn(e); } clearInterval(nt);
+  window.YB = YUK.bekleyen; await Promise.race([new Promise(r => { if (YUK.bekleyen <= 0) r(); else YUK.bos = r; }), new Promise(r => setTimeout(r, 6000))]); if (!DENEME) try { await isit(gorunen(), 'A', true); } catch (e) { console.warn(e); } clearInterval(nt);
 }
-const bir = () => new Promise(r => setTimeout(r, 0));
+/* sırayı tarayıcıya bırak. Sekme arkadayken setTimeout saniyede bire düşer, mesaj kanalı düşmez: yükleme arkada da hızlı sürer */ const MK = new MessageChannel(), MB = []; MK.port1.onmessage = () => MB.shift()?.(); const bir = () => document.hidden ? new Promise(r => { MB.push(r); MK.port2.postMessage(0); }) : new Promise(r => setTimeout(r, 0));
 /* ısıtma: dokuları karta yolla, gölgelendiricileri önceden derle; oyun içinde takılma olmasın */
 /* Gölgelendirici, sahnedeki ışık sayısına göre derlenir. İçeride araba gizliyken farı sayılmaz (A), dışarıda ve tezgâh lambası yanarken sayılır (B).
    İlk açılışta yalnız görünenler (fabrikanın içi, A) hazırlanır; tezgâhlar ve dış dünya (B) başlık ekranı açıkken arkada sırayla hazırlanır: oyun çabuk açılır, sonra da takılmaz. */

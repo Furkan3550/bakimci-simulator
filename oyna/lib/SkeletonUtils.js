@@ -7,7 +7,7 @@ import {
 	SkeletonHelper,
 	Vector3,
 	VectorKeyframeTrack
-} from './three.module.min.js?216f988';
+} from './three.module.min.js?a5088d4';
 
 function getBoneName( bone, options ) {
 

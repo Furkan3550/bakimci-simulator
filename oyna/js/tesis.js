@@ -1,9 +1,9 @@
 /* Tesisler: hol yükleme, pişmiş ışık, dönen merdaneler, akan film, kapılar, iç/dış geçişi */
-import { THREE, scene, camera, renderer, U, K, AYAR, clamp, lerp, damp, uzak, rasgele, doku, mal, ozel, glb, json, ikili, resim, katiEkle, mat4, DURUM, YUK, GURULTU } from './cekirdek.js?216f988';
-import { YUKSELTI } from './arazi.js?216f988';
-import { TESIS, M as SM, M_VITRIN } from './sehir.js?216f988';
-import { panoEnv } from './gok.js?216f988';
-import { SES } from './ses.js?216f988';
+import { THREE, scene, camera, renderer, U, K, AYAR, clamp, lerp, damp, uzak, rasgele, doku, mal, ozel, glb, json, ikili, resim, katiEkle, mat4, DURUM, YUK, GURULTU } from './cekirdek.js?a5088d4';
+import { YUKSELTI } from './arazi.js?a5088d4';
+import { TESIS, M as SM, M_VITRIN } from './sehir.js?a5088d4';
+import { panoEnv } from './gok.js?a5088d4';
+import { SES } from './ses.js?a5088d4';
 const V = THREE.Vector3, PI = Math.PI, _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new V(), _s = new V();
 export const TES = {}; export const ADLAR = { ambalaj: 'Ambalaj Fabrikası', yardim: 'Yardımcı Tesisler', sise: 'Berrak Şişeleme' }; export const ADE = { ambalaj: 'Ambalaj Fabrikası’na', yardim: 'Yardımcı tesis binasına', sise: 'Berrak Şişeleme’ye' }; // yönelme ekiyle
 export const YER = { ambalaj: { dx: -12, dz: -24 }, sise: { dx: -4, dz: -16 }, yardim: { ust: 'ambalaj', dx: 38.5, dz: -11 } };

@@ -1,6 +1,6 @@
 /* Şehir: yollar, kaldırımlar, binalar, sokak eşyaları */
-import { THREE, scene, camera, U, K, clamp, lerp, uzak, rasgele, doku, mal, duz, ozel, glb, Kit, birles, kutuG, silG, mat4, katiEkle, canli, DURUM, GURULTU, yumusa } from './cekirdek.js?216f988';
-import { YOLLAR, YG, BLOK, BLOKTUR, RUZGAR, TEPE, ISKELE, SU, araziH, zeminH, agac, M_CIM, CIMSIZ, gurultu, AGACLAR } from './arazi.js?216f988';
+import { THREE, scene, camera, U, K, clamp, lerp, uzak, rasgele, doku, mal, duz, ozel, glb, Kit, birles, kutuG, silG, mat4, katiEkle, canli, DURUM, GURULTU, yumusa } from './cekirdek.js?a5088d4';
+import { YOLLAR, YG, BLOK, BLOKTUR, RUZGAR, TEPE, ISKELE, SU, araziH, zeminH, agac, M_CIM, CIMSIZ, gurultu, AGACLAR } from './arazi.js?a5088d4';
 const R = rasgele(11), rr = (a, b) => a + R() * (b - a), sec = a => a[Math.floor(R() * a.length)];
 /* ---------- malzemeler ---------- */
 export const M = {

@@ -1,8 +1,8 @@
 /* Arızalar: hollerdeki yan makinelerde rastgele arıza. Pano açılır, gerçek uçlardan ölçülür, onarılır, denenir, deftere yazılır.
    Devre hesabı: devre.js. Modeller: assets/work/apano.py (yerel eksen: x sağ, y makineye doğru, z yukarı) */
-import { THREE, $, camera, canvas, clamp, lerp, damp, yumusa, glb, json, scene, DURUM, AYAR } from './cekirdek.js?216f988'; import { SES } from './ses.js?216f988'; import { EFEKT } from './efekt.js?216f988'; import { parca, toz, kivilcim } from './parca.js?216f988'; import { TES, HY, TESK, HOL, ustEkle } from './tesis.js?216f988'; import { MotorDevresi, ItmeDevresi } from './devre.js?216f988';
-import { S, MT, mz, vmal, malKur, kutu, sil, torna, kume, sesli, el, elDinlen, altSil, dugme, secim, gosterge, ipucu, uyar, hata, FR, cerceve, dunya, tezgahAc, tezgahKapat, q$ } from './atolye.js?216f988';
-import { UI, KAY, kaydet, bildir, puan, pano, PANOKAPA, altyazi, hedef, gpsKur, YERET } from './arayuz.js?216f988'; import { ETK, isVar } from './gorev.js?216f988'; import { OY } from './oyuncu.js?216f988'; import { katiEkle } from './cekirdek.js?216f988';
+import { THREE, $, camera, canvas, clamp, lerp, damp, yumusa, glb, json, scene, DURUM, AYAR } from './cekirdek.js?a5088d4'; import { SES } from './ses.js?a5088d4'; import { EFEKT } from './efekt.js?a5088d4'; import { parca, toz, kivilcim } from './parca.js?a5088d4'; import { TES, HY, TESK, HOL, ustEkle } from './tesis.js?a5088d4'; import { MotorDevresi, ItmeDevresi } from './devre.js?a5088d4';
+import { S, MT, mz, vmal, malKur, kutu, sil, torna, kume, sesli, el, elDinlen, altSil, dugme, secim, gosterge, ipucu, uyar, hata, FR, cerceve, dunya, tezgahAc, tezgahKapat, q$ } from './atolye.js?a5088d4';
+import { UI, KAY, kaydet, bildir, puan, pano, PANOKAPA, altyazi, hedef, gpsKur, YERET } from './arayuz.js?a5088d4'; import { ETK, isVar } from './gorev.js?a5088d4'; import { OY } from './oyuncu.js?a5088d4'; import { katiEkle } from './cekirdek.js?a5088d4';
 const V = THREE.Vector3, PI = Math.PI, sec = a => a[Math.floor(Math.random() * a.length)], vir = (x, n = 1) => (Math.abs(x) < .5 / 10 ** n ? 0 : x).toFixed(n).replace('.', ','), FZ = ['L1', 'L2', 'L3'], MU = ['U', 'V', 'W'];
 export const SAHA = {}; let NK = null, yuk = null; export let AKTIF = null; // {s, k, t0, ...}
 const YER = [

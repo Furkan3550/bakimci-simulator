@@ -1,6 +1,6 @@
 /* Atölye tezgâhları 1: sütunlu matkap, taş motoru, pres */
-import { THREE, clamp, lerp, damp, yumusa, DURUM } from './cekirdek.js?216f988'; import { SES } from './ses.js?216f988'; import { parca, kivilcim, toz } from './parca.js?216f988';
-import { gecik, elCubuk, tezgah, S, MT, mz, kutu, sil, torna, boru, kume, burguG, talasHavuzu, sarmalG, sesli, el, elDinlen, altSil, dugme, surgu, secim, cizim, gosterge, ipucu, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG } from './atolye.js?216f988';
+import { THREE, clamp, lerp, damp, yumusa, DURUM } from './cekirdek.js?a5088d4'; import { SES } from './ses.js?a5088d4'; import { parca, kivilcim, toz } from './parca.js?a5088d4';
+import { gecik, elCubuk, tezgah, S, MT, mz, kutu, sil, torna, boru, kume, burguG, talasHavuzu, sarmalG, sesli, el, elDinlen, altSil, dugme, surgu, secim, cizim, gosterge, ipucu, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG } from './atolye.js?a5088d4';
 const PI = Math.PI, V = THREE.Vector3, C = h => new THREE.Color(h), sec = a => a[Math.floor(Math.random() * a.length)], vir = (x, n = 1) => x.toFixed(n).replace('.', ',');
 /* =============== SÜTUNLU MATKAP =============== */
 const MALZ = { celik: { ad: 'Yapı çeliği (St37)', vc: 28, kc: 2000, isi: 250, renk: 0x9aa1a5, y: [20, 36] }, alu: { ad: 'Alüminyum', vc: 75, kc: 700, isi: 110, renk: 0xd3d7d9, y: [45, 105] }, inox: { ad: 'Paslanmaz (304)', vc: 13, kc: 2400, isi: 330, renk: 0xc4c8c6, y: [8, 18] } };
