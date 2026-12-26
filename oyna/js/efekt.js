@@ -1,7 +1,7 @@
 /* Görüntü sonu işleme: HDR hedef, ortam gölgesi (AO), parlama, renk, hız bulanıklığı */
-import { THREE, renderer, scene, camera, U, K, KIS, AYAR, GURULTU, lerp, damp, DURUM } from './cekirdek.js?a5088d4';
-import { N8AOPass } from '../lib/N8AO.js?a5088d4';
-import { ISIK } from './gok.js?a5088d4'; import { matrisler } from './derle.js?a5088d4';
+import { THREE, renderer, scene, camera, U, K, KIS, AYAR, GURULTU, lerp, damp, DURUM } from './cekirdek.js?9bde864';
+import { N8AOPass } from '../lib/N8AO.js?9bde864';
+import { ISIK } from './gok.js?9bde864'; import { matrisler } from './derle.js?9bde864';
 const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const tk = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), tm = new THREE.Mesh(tri, null); tm.frustumCulled = false; const ts = new THREE.Scene(); ts.add(tm);
 const VS = 'varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}';
 const gec = (fs, un) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'varying vec2 u;' + fs, uniforms: un, depthTest: false, depthWrite: false, toneMapped: false });
@@ -23,7 +23,9 @@ const HF = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter
 export function netAc(v) { if (!!EFEKT.net === !!v) return; const o = EFEKT.olcek || 1; EFEKT.net = v ? 1 : 0; if (v) EFEKT.olD = o; else EFEKT.olT = o; EFEKT.olcek = (v ? EFEKT.olT : EFEKT.olD) ?? 1; boyutla(); }
 /* tezgâhta küçük parçalar: geniş yarıçap lekelenir, dar yarıçap parçanın dibini gölgeler */
 function aoAyar(q) { const c = q.configuration; c.aoRadius = EFEKT.net ? .085 : 1.15; c.distanceFalloff = EFEKT.net ? .5 : .6; c.intensity = EFEKT.net ? 2.6 : 2.1; }
-let ANH = ''; export function boyutla() {
+/* Boyut değişince tarayıcı görüntüyü siler. Değişiklik bir sonraki karenin çizimine bırakılır: arada siyah kare görünmez. */
+let ANH = '', boyBek = false; export function boyutla(simdi) { if (simdi === true || !ana) boyYap(); else boyBek = true; }
+function boyYap() {
   const q = K(), k = EFEKT.net ? { ...q, dpr: Math.max(q.dpr, KIS.n > 2 ? 1 : 1.25), msaa: Math.max(q.msaa, KIS.n > 1 ? 0 : AYAR.kalite === 'dusuk' || KIS.n ? 2 : 4) } : q, w = innerWidth, h = innerHeight, dpr = Math.min(devicePixelRatio || 1, k.dpr) * (EFEKT.olcek || 1); const yarim = k.ao && AYAR.kalite !== 'ultra' && !(EFEKT.net && AYAR.kalite === 'yuksek' && !KIS.n), ah = k.ao ? (yarim ? 'y' : 't') : '';
   /* boyut ve örnek sayısı aynıysa hedefler yeniden kurulmaz: kurmak zayıf kartta 0,1-0,2 sn donma demek */ const anh = [w, h, dpr.toFixed(3), k.msaa, ah, +!!k.bloom].join(); if (anh === ANH && ana) { if (aoP) aoAyar(aoP); return; } ANH = anh;
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); W = Math.floor(w * dpr); H = Math.floor(h * dpr); camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -43,7 +45,7 @@ const mPal = gec(`uniform sampler2D a;uniform vec2 ar,p;uniform float z;float gh
 function termalCiz(o) { const w = Math.max(320, Math.round(W * .5)), h = Math.max(180, Math.round(H * .5)); if (!tHed || tHed.width !== w || tHed.height !== h) { tHed?.dispose(); tHed = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); } const L = o.L.map(q => [q, q.p.distanceTo(camera.position)]).sort((a, b) => a[1] - b[1]).slice(0, TN); for (let i = 0; i < TN; i++) { const q = L[i]?.[0]; if (q) { uT.uSP.value[i].set(q.p.x, q.p.y, q.p.z, q.r); uT.uSS.value[i] = q.t - o.ort; } else uT.uSS.value[i] = 0; } uT.uOrt.value = o.ort; const b = scene.background, om = scene.overrideMaterial, f = scene.fog, gz = []; scene.traverseVisible(q => { if (q.isMesh && [].concat(q.material)[0]?.transparent || q.isPoints || q.isSprite) { gz.push(q); q.visible = false; } }); scene.background = null; scene.fog = null; scene.overrideMaterial = terMal(); const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(), sm = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setClearColor(new THREE.Color(o.ort - 4, 0, 0), 1); renderer.setRenderTarget(tHed); renderer.clear(); renderer.render(scene, camera); renderer.setClearColor(cc, ca); renderer.shadowMap.autoUpdate = sm; scene.overrideMaterial = om; scene.background = b; scene.fog = f; for (const q of gz) q.visible = true; mPal.uniforms.a.value = tHed.texture; mPal.uniforms.p.value.set(1 / w, 1 / h); mPal.uniforms.ar.value.set(o.mn, o.mx); ciz(mPal, null); }
 /* grafik kartının bir kare için harcadığı süre (destekleyen tarayıcılarda) */
 const OLC = { e: undefined, q: [], ms: 0 }; export const gpuMs = () => OLC.ms; function olcBas() { const g = renderer.getContext(); if (OLC.e === undefined) OLC.e = g.getExtension('EXT_disjoint_timer_query_webgl2'); if (!OLC.e || OLC.q.length > 4) return null; const q = g.createQuery(); g.beginQuery(OLC.e.TIME_ELAPSED_EXT, q); return q; } function olcSon(q) { const g = renderer.getContext(); if (q) { g.endQuery(OLC.e.TIME_ELAPSED_EXT); OLC.q.push(q); } while (OLC.q.length && g.getQueryParameter(OLC.q[0], g.QUERY_RESULT_AVAILABLE)) { const a = OLC.q.shift(); if (!g.getParameter(OLC.e.GPU_DISJOINT_EXT)) { const m = g.getQueryParameter(a, g.QUERY_RESULT) / 1e6; OLC.ms += (m - OLC.ms) * .1; } g.deleteQuery(a); } }
-export function kareCiz(dt) { const q = AYAR.fps ? olcBas() : null; kareCizIc(dt); if (q) olcSon(q); }
+export function kareCiz(dt) { if (boyBek) { boyBek = false; boyYap(); } const q = AYAR.fps ? olcBas() : null; kareCizIc(dt); if (q) olcSon(q); }
 function kareCizIc(dt) {
   if (EFEKT.termal) { matrisler(); renderer.info.reset(); termalCiz(EFEKT.termal); return; }
   matrisler(); renderer.info.reset(); renderer.setRenderTarget(ana); renderer.clear(); renderer.render(scene, camera); let src = ana;

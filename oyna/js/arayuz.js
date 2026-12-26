@@ -1,8 +1,8 @@
 /* Arayüz: gösterge, harita, menüler, bildirimler */
-import { camera, THREE, $, AYAR, KALITE, KART, K, DURUM, KATILAR, clamp, lerp, kayit, uzak } from './cekirdek.js?a5088d4';
-import { YOLLAR, BLOK, BLOKTUR, RUZGAR } from './arazi.js?a5088d4';
-import { TESIS } from './sehir.js?a5088d4';
-import { OY } from './oyuncu.js?a5088d4'; import { ARABA, RENK, rota , BECERI } from './araba.js?a5088d4'; import { SES, konus } from './ses.js?a5088d4'; import { HAVA, havaSec } from './gok.js?a5088d4';
+import { camera, THREE, $, AYAR, KALITE, KART, K, DURUM, KATILAR, clamp, lerp, kayit, uzak } from './cekirdek.js?9bde864';
+import { YOLLAR, BLOK, BLOKTUR, RUZGAR } from './arazi.js?9bde864';
+import { TESIS } from './sehir.js?9bde864';
+import { OY } from './oyuncu.js?9bde864'; import { ARABA, RENK, rota , BECERI } from './araba.js?9bde864'; import { SES, konus } from './ses.js?9bde864'; import { HAVA, havaSec } from './gok.js?9bde864';
 export const PANOKAPA = { f: null, bekle: false };
 export const UI = { menu: false, pano: false, hedef: null, gps: null, gorevler: null };
 export const kac = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -1,5 +1,5 @@
 /* El işleri tezgâhının anlatımı */
-import { ANL } from './anlatim_metin.js?a5088d4';
+import { ANL } from './anlatim_metin.js?9bde864';
 Object.assign(ANL, {
   kopan: { g: '{ad}, şimdi bakımcının en sevmediği işe geldik: kopan cıvata. Kafası gitmiş, gövdesi pompanın içinde kalmış. Acele eden pompayı çöpe atar, sabreden on dakikada çıkarır.', a: [
     'Önce bak ve düşün. Cıvata dışarıda kalsaydı penseyle tutar, olmazsa üstüne somun kaynatıp çevirirdik. Bu, yüzeyin üç milim altında. Tek yol ortasını delip içeriden tutmak. Kenarından tornavidayla vurursan pompanın dişini ezersin, o zaman iş gerçekten büyür.',

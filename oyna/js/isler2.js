@@ -1,7 +1,7 @@
 /* İşler ve incele kartları: Berrak Şişeleme */
-import { THREE, $, scene, clamp, lerp, damp, uzak, DURUM } from './cekirdek.js?a5088d4';
-import { tanim, INC, adim, soru, sirala, panel, bekle, sn, bakSerbest, biraktaYap, kareEkle, tuvalAc, kaydir, kaydirBag, ETK } from './gorev.js?a5088d4';
-import { TES, HY, nok, TESK, HOL } from './tesis.js?a5088d4'; import { OY } from './oyuncu.js?a5088d4'; import { SES } from './ses.js?a5088d4'; import { bildir, altyazi, KAY } from './arayuz.js?a5088d4';
+import { THREE, $, scene, clamp, lerp, damp, uzak, DURUM } from './cekirdek.js?9bde864';
+import { tanim, INC, adim, soru, sirala, panel, bekle, sn, bakSerbest, biraktaYap, kareEkle, tuvalAc, kaydir, kaydirBag, ETK } from './gorev.js?9bde864';
+import { TES, HY, nok, TESK, HOL } from './tesis.js?9bde864'; import { OY } from './oyuncu.js?9bde864'; import { SES } from './ses.js?9bde864'; import { bildir, altyazi, KAY } from './arayuz.js?9bde864';
 const I = (tesis, nokta, ad, m, kam, o = {}) => INC.push({ tesis, nokta, ad, m, kam, ...o });
 const gor = (id, p, h, fov = 50) => { const T = TES[id]; bakSerbest([T.x + p[0], HY + p[1], T.z + p[2]], [T.x + h[0], HY + h[1], T.z + h[2]], fov); };
 /* bilgi: JSON'da olmayan noktalar */
@@ -36,5 +36,5 @@ I(S, 'tank', 'Tanklar ve pompalar', ['Paslanmaz tanklarda su ve temizlik sıvıs
 I(S, 'kopru', 'Şişe konveyörü', ['Şişeleri taşıyan bant tek parça değil, birbirine geçmiş plastik baklalardan oluşur. Bir baklası kırılınca yalnız o değişir.', 'Motor hep sondadır ve zinciri çeker, itmez. Yanlardaki çubuklar şişeyi ortada tutar. Yandaki küçük mavi kutular fotosel: önünde şişe birikirse arkadaki makineyi yavaşlatır.', '<p class="bilgi">Zincir yağsız çalışmaz. Sabunlu su ya da kuru yağ sürülür, yoksa şişeler devrilir.</p>'], [[8.6, 2.1, 2.6], [10.6, 1.05, .2]]);
 I(S, 'lab', 'Kalite laboratuvarı', ['Her saat hattan birkaç şişe alınır. Kapağın açılma kuvveti, dolum miktarı, suyun iletkenliği ve pH değeri ölçülür.'], null);
 /* ---- çalışanlar ---- */
-import { yerlestir } from './isler.js?a5088d4';
+import { yerlestir } from './isler.js?9bde864';
 { const e = TESK.sise; TESK.sise = T => { e?.(T); yerlestir('sise', [['elif', 'k2', -9.2, -1.5, Math.PI * .85, 'table', 'Operatör Elif', 0], ['selim', 'usta', -8.7, 8.9, -Math.PI / 2, 'idle2', 'Usta Selim'], ['isci4', 'isci2', .8, -.2, Math.PI, 'docs', '', 1], ['lab1', 'k3', 23.4, 13.4, 0, 'work', 'Kalite uzmanı Ayşe', 0]], { elif: ['Saatte yirmi dört bin şişe. Bir saniye dursak altı şişe eksik demek.', 'Kapaksız şişeyi kamera görür, itici atar. Gözle yetişemezsin.'], selim: ['Robotun kafesine girmeden önce kapıyı aç. Kapı açılınca robot kendini keser.', 'Bandın sesi değişirse önce rulmana, sonra zincire bak.'], lab1: ['Suyun iletkenliği yükselirse filtre değişme zamanı gelmiş demektir.'] }).catch(x => console.warn(x)); }; }

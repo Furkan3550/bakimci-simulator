@@ -1,7 +1,7 @@
 /* El işleri tezgâhı 1: kopan cıvata, diş açma ve helicoil, yağ keçesi. Hepsi 1. şahıs, elle; önce usta gösterebilir. */
-import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js?a5088d4'; import { SES } from './ses.js?a5088d4'; import { toz, parca } from './parca.js?a5088d4';
-import { S, tezgah, mz, MT, burguG, sarmalG, talasHavuzu, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, secim, gosterge, cizim, ipucu, uyar, hata, FR, dunya, kkdAdimi } from './atolye.js?a5088d4'; import { n3, sor, siraKur, vir, sec, kar } from './tez_ortak.js?a5088d4';
-import { malz3Kur, kume3, yer, kut, silS, tor, halka, bor, lev, yuvS, dis, yazS, yazY, civata, pul, kece, helicoil, imbus, kesikHalka, ML } from './malz3b.js?a5088d4'; import { Z, BX, P3, altlik, siraIs, cevir, spreyK, spr, kolT, kilav, matkapM, cekicK, cekicVur, kam, kolCevir, matkapTut, tepsiK, mengeneM, delK, delSus, delGos, ritim, ritimOto } from './el_ortak.js?a5088d4';
+import { THREE, clamp, lerp, damp, yumusa } from './cekirdek.js?9bde864'; import { SES } from './ses.js?9bde864'; import { toz, parca } from './parca.js?9bde864';
+import { S, tezgah, mz, MT, burguG, sarmalG, talasHavuzu, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, secim, gosterge, cizim, ipucu, uyar, hata, FR, dunya, kkdAdimi } from './atolye.js?9bde864'; import { n3, sor, siraKur, vir, sec, kar } from './tez_ortak.js?9bde864';
+import { malz3Kur, kume3, yer, kut, silS, tor, halka, bor, lev, yuvS, dis, yazS, yazY, civata, pul, kece, helicoil, imbus, kesikHalka, ML } from './malz3b.js?9bde864'; import { Z, BX, P3, altlik, siraIs, cevir, spreyK, spr, kolT, kilav, matkapM, cekicK, cekicVur, kam, kolCevir, matkapTut, tepsiK, mengeneM, delK, delSus, delGos, ritim, ritimOto } from './el_ortak.js?9bde864';
 const V = THREE.Vector3, PI = Math.PI, C = Math.cos, N = Math.sin;
 /* ================= KOPAN CIVATA ================= */
 tezgah({ ...BX, id: 'kopan', ad: 'Kopan cıvatayı çıkarma', kam: [[0, -.64, 1.56], [0, .045, .975], 32],

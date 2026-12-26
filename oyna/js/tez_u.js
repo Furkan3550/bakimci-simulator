@@ -1,7 +1,7 @@
 /* ÜRETİM MAKİNELERİNİN BAKIMI (makine bakım alanı): rakle bıçağı, dilme bıçağı, şişmeli mil, gergi ölçer, fan kayışı, laminasyon nipi */
-import { THREE, clamp, lerp, damp, yumusa, DURUM } from './cekirdek.js?a5088d4'; import { SES } from './ses.js?a5088d4'; import { altyazi } from './arayuz.js?a5088d4'; import { toz, parca } from './parca.js?a5088d4';
-import { tezgah, S, MT, mz, kutu, sil, torna, boru, kume, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, secim, cizim, gosterge, ipucu, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG, TS, q$ } from './atolye.js?a5088d4';
-import { n3, sor, siraKur, vir, sec, kar, ibre } from './tez_ortak.js?a5088d4';
+import { THREE, clamp, lerp, damp, yumusa, DURUM } from './cekirdek.js?9bde864'; import { SES } from './ses.js?9bde864'; import { altyazi } from './arayuz.js?9bde864'; import { toz, parca } from './parca.js?9bde864';
+import { tezgah, S, MT, mz, kutu, sil, torna, boru, kume, sesli, el, elCubuk, elDinlen, altSil, dugme, surgu, secim, cizim, gosterge, ipucu, uyar, hata, kkdAdimi, FR, dunya, grupDon, grupKay, grupG, TS, q$ } from './atolye.js?9bde864';
+import { n3, sor, siraKur, vir, sec, kar, ibre } from './tez_ortak.js?9bde864';
 const PI = Math.PI, V = THREE.Vector3, C = Math.cos, N = Math.sin, golgesiz = o => { o.userData.icte = true; return o; };
 const yaz = (g, t, x, y, b = 14, c = '#fff', h = 'left', k = 600) => { g.font = `${k} ${b}px BC`; g.fillStyle = c; g.textAlign = h; g.textBaseline = 'middle'; g.fillText(t, x, y); };
 /* baskı örneği: akan film. cizgi: kesintisiz çizgi, sis: boş yerde perde, dalga: bant bant ton, titre: enine izler */

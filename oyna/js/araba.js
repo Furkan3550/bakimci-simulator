@@ -1,10 +1,10 @@
 /* Oyuncunun arabası: fizik (fizik.js) + model (otomodel.js), kapılar, izler, beceri puanı, çağırınca gelen otopilot + trafik */
-import { THREE, scene, clamp, lerp, damp, yumusa, aciFark, uzak, itele, DURUM, U, K, rasgele } from './cekirdek.js?a5088d4';
-import { zeminH, zeminHY, zeminTur, YOLLAR, SU } from './arazi.js?a5088d4';
-import { faz } from './sehir.js?a5088d4';
-import { SES } from './ses.js?a5088d4';
-import { toz, kivilcim, iz, parca } from './parca.js?a5088d4';
-import { Fizik, AR } from './fizik.js?a5088d4'; import { otoKur, gostergeCiz } from './otomodel.js?a5088d4';
+import { THREE, scene, clamp, lerp, damp, yumusa, aciFark, uzak, itele, DURUM, U, K, rasgele } from './cekirdek.js?9bde864';
+import { zeminH, zeminHY, zeminTur, YOLLAR, SU } from './arazi.js?9bde864';
+import { faz } from './sehir.js?9bde864';
+import { SES } from './ses.js?9bde864';
+import { toz, kivilcim, iz, parca } from './parca.js?9bde864';
+import { Fizik, AR } from './fizik.js?9bde864'; import { otoKur, gostergeCiz } from './otomodel.js?9bde864';
 const V = THREE.Vector3, Q = THREE.Quaternion, UP = new V(0, 1, 0);
 export const RENK = { 'Kor kırmızı': 0x9a0704, 'Gece mavisi': 0x0a1f55, 'Okyanus': 0x045a66, 'Grafit': 0x1b1e22, 'İnci beyaz': 0xd9dbd8, 'Sinyal sarısı': 0xd98a00, 'Zümrüt': 0x04502c, 'Ada turuncusu': 0xc23a04 };
 const FZ = new Fizik({ h: (x, z, y) => zeminHY(x, z, y), tur: (x, z) => zeminTur(x, z) });
@@ -59,7 +59,7 @@ export function otopilot(dt) { const A = ARABA, o = A.oto, g = { gaz: 0, dir: 0,
 
 /* ---------- trafik ---------- */
 export const TRAFIK = []; const TM = []; const R = rasgele(5), YN = [[0, -1], [1, 0], [0, 1], [-1, 0]], LN = 3.15, kenar = (i, j, d) => { const a = i + YN[d][0], b = j + YN[d][1]; return a >= 0 && a < 5 && b >= 0 && b < 5; };
-import { aracGovde, ARACT } from './aracgovde.js?a5088d4';
+import { aracGovde, ARACT } from './aracgovde.js?9bde864';
 export function trafikKur() {
   for (const m of TM) { scene.remove(m); m.dispose(); } TM.length = 0; TRAFIK.length = 0; const n = K().trafik, REN = [0xe9e8e3, 0xd8dad8, 0x1b1e21, 0x6c757a, 0x8e1a14, 0x1a3f73, 0x4a6153, 0xa9997a, 0x2e3338]; for (let i = 0; i < n; i++) { const r = R(), t = r < .52 ? 0 : r < .72 ? 2 : r < .88 ? 1 : 3, taksi = t === 0 && R() < .28; let a, b, d; do { a = Math.floor(R() * 5); b = Math.floor(R() * 5); d = Math.floor(R() * 4); } while (!kenar(a, b, d)); TRAFIK.push({ t, renk: taksi ? 0xe5a800 : t === 3 ? [0x1d4f8f, 0x8e1a14, 0xe9e8e3][i % 3] : REN[Math.floor(R() * REN.length)], i: a, j: b, d, s: 14 + R() * 90, v: 0, bek: 0, vm: 9 + R() * 4, don: null, x: 0, z: 0, a: 0 }); }
   const { boya, diger, isik, camM } = ARACT; for (let t = 0; t < 4; t++) { const l = TRAFIK.filter(c => c.t === t); if (!l.length) continue; const s = aracGovde(t); const mk = (g, m, go) => { const x = new THREE.InstancedMesh(g, m, l.length); x.castShadow = go; x.receiveShadow = true; x.frustumCulled = false; scene.add(x); TM.push(x); return x; }; const ms = [mk(s.boya, boya, true), mk(s.diger, diger, true), mk(s.isik, isik, false), mk(s.cam, camM, false)]; l.forEach((c, i) => { c.k = i; c.ms = ms; ms[0].setColorAt(i, new THREE.Color(c.renk)); }); }
