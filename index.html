@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#17232b">
 <meta property="og:title" content="Bakımcı Simülatör"><meta property="og:description" content="Bir ambalaj fabrikasında bakımcı olarak çalıştığın 3B tarayıcı oyunu. Makineyi tanı, doğru aleti seç, arızayı ölçerek bul, elinle onar. Ücretsiz, kurulum yok."><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:image" content="https://furkan3550.github.io/bakimci-simulator/img/paylas.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/ikon-192.png"><link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="stil.css?my3p3uu6">
+<link rel="stylesheet" href="stil.css?my3pgtg2">
 </head>
 <body>
 <header class="giris">
@@ -55,7 +55,7 @@ const $ = s => document.querySelector(s), form = $('#form'), kac = s => s.replac
 function ac(id) {
   const j = IS[id], g = Object.keys(j.g), L = [...g.map(m => [m, 1]), ...Object.keys(j.t).map(m => [m, 0])].map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   let bulunan = 0; document.querySelectorAll('#isler button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i === id)); $('#is-sec').value = id;
-  form.innerHTML = '<header><b>' + kac(j.ad) + '</b><span id="say"></span></header><p>' + kac(j.is) + '</p><p class="soru">Yanına ne alırsın? Bazıları bu işe uymuyor.</p><div class="canta">' + L.map(([m]) => '<button data-m="' + m + '"><img src="rehber/img/' + m + '.webp" width="128" height="96" alt="" loading="lazy">' + kac(AD[m]) + '</button>').join('') + '</div><div class="neden" id="neden"></div><footer><button class="duz" id="goster">Hepsini göster</button></footer>';
+  form.innerHTML = '<header><b>' + kac(j.ad) + '</b><span id="say"></span></header><p>' + kac(j.is) + '</p><p class="soru">Yanına ne alırsın? Bazıları bu işe uymuyor.</p><div class="canta">' + L.map(([m]) => '<button data-m="' + m + '"><img src="rehber/img/' + m + '.webp" width="128" height="96" alt="">' + kac(AD[m]) + '</button>').join('') + '</div><div class="neden" id="neden"></div><footer><button class="duz" id="goster">Hepsini göster</button></footer>';
   const say = () => { $('#say').textContent = g.length + ' gerekliden ' + bulunan + ' tanesi çantada'; }, sec = (b, sessiz) => { const m = b.dataset.m, d = m in j.g; if (!b.className) { b.className = d ? 'al' : 'alma'; if (d) bulunan++; say(); } if (sessiz) return; $('#neden').innerHTML = '<b class="' + (d ? 'iyi' : 'kotu') + '">' + (d ? 'Gerekli: ' : 'Götürme: ') + kac(AD[m]) + '.</b> ' + kac((d ? j.g : j.t)[m] || 'Bu işte kullanılmaz.') + ' <a href="rehber/#' + m + '">Rehberde aç</a>' + (bulunan === g.length ? '<br>Çantan tamam. Bu işi oyunda elinle yapabilirsin.' : ''); };
   say(); form.querySelectorAll('.canta button').forEach(b => b.onclick = () => sec(b)); $('#goster').onclick = () => { form.querySelectorAll('.canta button').forEach(b => sec(b, 1)); $('#neden').textContent = 'Yeşil olanlar gerekli, kırmızı olanlar bu işe uymuyor. Nedenini okumak için üzerine tıkla.'; };
 }
