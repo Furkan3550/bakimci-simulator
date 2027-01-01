@@ -1,0 +1,8 @@
+name: Deneme
+on: { push: { branches: [uygulama-deneme] }, workflow_dispatch: {} }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "java: $(java -version 2>&1 | head -1)"; echo "sdk: $ANDROID_HOME"; ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools; node -v; nproc; free -g | head -2
