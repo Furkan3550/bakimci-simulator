@@ -1,5 +1,5 @@
 /* Oyunun büyük dosyalarını saklar: ikinci açılışta yeniden inmez. Sayfalar her açılışta sunucuya sorulur, internet yoksa saklanan kullanılır. */
-const DEPO = 'bakimci-2', SUR = 'mye1pxca';
+const DEPO = 'bakimci-2', SUR = 'mye2yxy3';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const a of await caches.keys()) if (a !== DEPO) await caches.delete(a); const d = await caches.open(DEPO), s = await d.match('surum').then(r => r?.text()); if (s !== SUR) { for (const q of await d.keys()) if (/\?s=/.test(q.url)) await d.delete(q); await d.put('surum', new Response(SUR)); } await self.clients.claim(); })()));
 self.addEventListener('fetch', e => { const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.origin !== location.origin || r.headers.has('range')) return;
