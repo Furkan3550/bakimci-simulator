@@ -1,4 +1,4 @@
-Bakımcı Simülatör'ün Android ve Windows uygulamaları. Oyun uygulamanın içindedir, internet olmadan da açılır.
+Bakımcı Simülatör'ün Android ve Windows uygulamaları. Oyun uygulamanın içindedir, internet olmadan da açılır. Kayıtlar cihazda durur, ayarlardan dosyaya alınıp başka cihazda açılabilir.
 
 **Android:** `Bakimci-Simulator.apk` dosyasını telefona indir ve aç. Telefon "bilinmeyen kaynak" diye sorarsa bu kurulum için izin ver. Android 8 ve üstü.
 
