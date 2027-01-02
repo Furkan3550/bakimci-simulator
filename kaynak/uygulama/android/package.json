@@ -1,6 +1,6 @@
 {
   "name": "bakimci-android",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "private": true,
   "type": "module",
   "dependencies": { "@capacitor/android": "^9.2.0", "@capacitor/core": "^9.2.0" },
