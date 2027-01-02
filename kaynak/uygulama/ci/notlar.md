@@ -7,3 +7,5 @@ Bakımcı Simülatör'ün Android ve Windows uygulamaları. Oyun uygulamanın i�
 **Tarayıcıda oyna:** https://furkan3550.github.io/bakimci-simulator/
 
 Android uygulaması herkese açık bir deneme anahtarıyla imzalanır. Mağazaya konacaksa yeni ve gizli bir anahtar üretilmelidir.
+
+Son güncelleme: 2 Ocak 2027.

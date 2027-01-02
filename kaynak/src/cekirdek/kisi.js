@@ -59,7 +59,7 @@ export class Kisi {
   bas(v) { return this.k.Head.getWorldPosition(v); }
   eleAl(nesne, el = 'R', kon = [9, 3, 1], don = [0, 0, 0]) { const b = this.k[el + '_Hand']; nesne.scale.setScalar(100); nesne.position.set(...kon); nesne.rotation.set(...don); b.add(nesne); return nesne; }
   basGizle(v) { if (this.bg === v) return; this.bg = v; this.g.traverse(o => { if (o.isMesh && /head|helmet|opacity/.test(o.material.name)) o.visible = !v; }); }
-  at() { this.kok.removeFromParent(); this.mix.stopAllAction(); }
+  at() { this.kok.removeFromParent(); this.mix.stopAllAction(); this.mix.uncacheRoot(this.g); this.g.traverse(o => { if (o.isSkinnedMesh) o.skeleton.dispose(); }); }
 }
 /** yalnız kollar: yakın plan tezgâh için (üst kol + ön kol + el üçgenleri) */
 export function kolModeli(g) { const s = SK.clone(g.scene); s.traverse(o => { if (!o.isSkinnedMesh) return; const ix = o.geometry.index, ji = o.geometry.attributes.skinIndex, w = o.geometry.attributes.skinWeight, B = o.skeleton.bones.map(b => /(UpperArm|Forearm|Hand|Finger)/.test(b.name)); const an = i => { let m = 0, k = 0; for (let c = 0; c < 4; c++) { const a = w.getComponent(i, c); if (a > m) { m = a; k = ji.getComponent(i, c); } } return B[k]; }; const L = []; for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i), b = ix.getX(i + 1), c = ix.getX(i + 2); if (an(a) && an(b) && an(c)) L.push(a, b, c); } const gg = o.geometry.clone(); gg.setIndex(L); o.geometry = gg; o.visible = L.length > 0; }); return { scene: s, boyOran: g.boyOran }; }
