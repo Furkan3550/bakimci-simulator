@@ -4,5 +4,6 @@
   "webDir": "www",
   "backgroundColor": "#22303a",
   "android": { "allowMixedContent": false, "captureInput": false, "webContentsDebuggingEnabled": false },
-  "server": { "androidScheme": "https" }
+  "server": { "androidScheme": "https" },
+  "plugins": { "SystemBars": { "hidden": true, "insetsHandling": "disable" } }
 }

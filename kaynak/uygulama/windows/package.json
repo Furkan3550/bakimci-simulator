@@ -3,7 +3,7 @@
   "productName": "Bakımcı Simülatör",
   "version": "2.0.0",
   "description": "Ücretsiz 3B bakımcılık oyunu",
-  "author": "Furkan Ardıç",
+  "author": "furkan3550",
   "license": "MIT",
   "main": "ana.js",
   "scripts": { "paket": "electron-builder --win --x64 --publish never" },
@@ -11,10 +11,19 @@
   "build": {
     "appId": "io.github.furkan3550.bakimci",
     "productName": "Bakimci Simulator",
-    "files": ["ana.js", "oyun/**/*"],
-    "win": { "target": [{ "target": "portable", "arch": ["x64"] }], "icon": "simge.png", "signAndEditExecutable": false },
-    "portable": { "artifactName": "Bakimci-Simulator-Windows.exe" },
-    "compression": "normal",
+    "copyright": "furkan3550",
+    "asar": false,
+    "files": ["ana.js", "simge.png", "oyun/**/*"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "simge.png" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Bakımcı Simülatör",
+      "artifactName": "Bakimci-Simulator-Windows.exe",
+      "language": "1055",
+      "deleteAppDataOnUninstall": false
+    },
     "electronLanguages": ["tr", "en-US"]
   }
 }
