@@ -63,7 +63,7 @@ def yap():
         m = (s[0], s[1], s[2], s[3], s[4], s[6], 0); R = kut(m)
         for j, t in enumerate(SOK):
             if j != i and not (t[1] == s[1] and t[2] == s[2]): R = R.difference(kut(t, 9))
-        R = R.difference(Point(*DON[:2]).buffer(DON[2] + 14)); R = R.difference(Point(0, 0).buffer(22)); REF.append(R.buffer(-1.5, 6).buffer(1.5, 6))
+        R = R.difference(box(-14, 1599, 14, 1627)); R = R.difference(Point(*DON[:2]).buffer(DON[2] + 14)); R = R.difference(Point(0, 0).buffer(22)); REF.append(R.buffer(-1.5, 6).buffer(1.5, 6))
     ref = unary_union(REF); tram = unary_union([box(-1.9, 60, 1.9, 700), box(-1.9, 810, 1.9, 1900), box(40, -1.9, 1040, 1.9)])
     yol = yol.difference(ref); kal = yol.union(ref).union(ada).buffer(3.2, 6, join_style=2).difference(yol.union(ref).union(ada)); dun = box(-900, -1100, 1400, 2800)
     # bahçeler
@@ -168,7 +168,7 @@ def yap():
         for j, t in enumerate(SOK):
             if i == j or s[1] == t[1] or s[0] == t[0]: continue
             x_, n_ = (t[2], s[2]) if s[1] == 'x' else (s[2], t[2])
-            if s[3] - 1 <= (x_ if s[1] == 'x' else n_) <= s[4] + 1 and t[3] - 1 <= (n_ if t[1] == 'n' else x_) <= t[4] + 1 and s[1] == 'x': LV.append((x_ + t[5] + 1.6, n_ - s[5] - 1.6, s[0], t[0]))
+            if s[3] - 1 <= (x_ if s[1] == 'x' else n_) <= s[4] + 1 and t[3] - 1 <= (n_ if t[1] == 'n' else x_) <= t[4] + 1 and s[1] == 'x': LV.append((x_ + t[5] + 5.2, n_ - s[5] - 5.2, s[0], t[0]))  # köşe 7 m yuvarlak: kaldırımın içinde kalsın
     return z, dict(tesis=L, araba=AR, agac=AG, lamba=LB, levha=LV, yol=yol, kal=kal, ref=ref, ada=ada, yrd=YRD, rmp=RMP)
 YRD2 = []
 if __name__ == '__main__':
@@ -189,7 +189,7 @@ if __name__ == '__main__':
                 DY.citis(y, [a[:2], b[:2]], 2.2, 0x45525a); CT += l; y.kat((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, abs(b[0] - a[0]) + .1, abs(b[1] - a[1]) + .1, 0, 2.2)
     print('çit', round(CT), 'm'); y.yazi('YOKUŞ %8', 15.4, 1945, 2.6, .9, .5, 0, 'sari', cift=True); y.sil(15.4, 1945, 0, .04, 2.4, 'z', 0x8d9497, 'boya', 10)
     Gr = lambda v: [round(float(q), 2) for q in v]; dz = lambda G, t=.6: [[Gr((p[0], -p[1])) for p in P.simplify(t).exterior.coords[:-1]] for P in parcala(G)]
-    M = dict(fab=[dict(ad=k, x=v[0], z=-v[1], W=BOY[k][0], D=BOY[k][1], on=ON[k]) for k, v in FX.items()], yer=[[a, *Gr((x, -n, r))] for a, x, n, r in J['tesis']], araba=[[*Gr((x, -n, r)), c] for x, n, r, c in J['araba']], agac=[[*Gr((x, -n)), t] for x, n, t in J['agac']], lamba=[Gr((x, -n, r)) for x, n, r in J['lamba']], geri=Gr((-385, 117, 0)), sokak=[[s[0], s[1], s[2] if s[1] == 'n' else -s[2], *(sorted((-s[3], -s[4])) if s[1] == 'n' else (s[3], s[4])), s[5], s[6]] for s in SOK], don=[DON[0], -DON[1], DON[2]], durak=[Gr((-16.6, -220, pi / 2)), Gr((16.6, -520, -pi / 2)), Gr((-16.6, -1020, pi / 2)), Gr((420, -16.6, 0)), Gr((820, 16.6, pi))], tir=[], dok=[[k, i, *Gr((x, -n, r))] for k, i, x, n, r in J['rmp']], kulube=[Gr((x, -n, r)) for x, n, r in KLB], gecit=[Gr((a, -d, c, -b)) for a, b, c, d in GEC], proj=[Gr((x, -n)) for x, n in PROJ], dpark=[[k, *Gr((x, -n, r))] for k, L_ in PRKD.items() for x, n, r in L_], tepe=TEP, yrd=[[k, *Gr((b[0], -b[3], b[2], -b[1]))] for k, b in J['yrd']], yrd2=[Gr((b.bounds[0], -b.bounds[3], b.bounds[2], -b.bounds[1])) for b in YRD2])
+    M = dict(fab=[dict(ad=k, x=v[0], z=-v[1], W=BOY[k][0], D=BOY[k][1], on=ON[k]) for k, v in FX.items()], yer=[[a, *Gr((x, -n, r))] for a, x, n, r in J['tesis']], araba=[[*Gr((x, -n, r)), c] for x, n, r, c in J['araba'] if not (-507 < x < -480 and 381 < n < 400)], agac=[[*Gr((x, -n)), t] for x, n, t in J['agac']], lamba=[Gr((x, -n, r)) for x, n, r in J['lamba']], geri=Gr((-385, 117, 0)), sokak=[[s[0], s[1], s[2] if s[1] == 'n' else -s[2], *(sorted((-s[3], -s[4])) if s[1] == 'n' else (s[3], s[4])), s[5], s[6]] for s in SOK], don=[DON[0], -DON[1], DON[2]], durak=[Gr((-16.6, -220, pi / 2)), Gr((16.6, -520, -pi / 2)), Gr((-16.6, -1020, pi / 2)), Gr((420, -16.6, 0)), Gr((820, 16.6, pi))], tir=[], dok=[[k, i, *Gr((x, -n, r))] for k, i, x, n, r in J['rmp']], kulube=[Gr((x, -n, r)) for x, n, r in KLB], gecit=[Gr((a, -d, c, -b)) for a, b, c, d in GEC], proj=[Gr((x, -n)) for x, n in PROJ], dpark=[[k, *Gr((x, -n, r))] for k, L_ in PRKD.items() for x, n, r in L_], tepe=TEP, yrd=[[k, *Gr((b[0], -b[3], b[2], -b[1]))] for k, b in J['yrd']], yrd2=[Gr((b.bounds[0], -b.bounds[3], b.bounds[2], -b.bounds[1])) for b in YRD2])
     y.aktar(VD + 'zemin.glb', {}, hucre=170, ekmeta=M); print('tesis', len(M['yer']), 'ağaç', len(M['agac']), 'lamba', len(M['lamba']), 'araba', len(M['araba']), 'levha', len(J['levha']), 'rampa', len(M['dok']))
     from PIL import ImageDraw, Image; im = Image.new('RGB', (1000, 1800), (120, 150, 100)); d = ImageDraw.Draw(im); px = lambda x, n: ((x + 640) * .55, (2460 - n) * .55)
     for G, c in ((J['yrd'] and unary_union([box(*b) for _, b in J['yrd']]), (200, 200, 195)), (J['kal'], (180, 170, 160)), (J['yol'], (70, 72, 76))): [d.polygon([px(*p[:2]) for p in P.exterior.coords], fill=c) for P in parcala(G)]; [d.polygon([px(*p[:2]) for p in r.coords], fill=(120, 150, 100)) for P in parcala(G) for r in P.interiors if G is J['yol']]
