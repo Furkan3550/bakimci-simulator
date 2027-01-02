@@ -1,0 +1,11 @@
+// Yörünge kamerası: odağın çevresinde döner, yumuşak geçer
+import * as THREE from 'three'; import { M } from './motor.js'; import { bakisAl } from './girdi.js';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), dmp = (k, dt) => 1 - Math.exp(-k * dt);
+export class Yorunge {
+  constructor() { this.h = new THREE.Vector3(); this.H = new THREE.Vector3(); this.y = 0; this.Y = 0; this.p = .2; this.P = .2; this.d = 4; this.D = 4; this.mn = .25; this.mx = 30; this.pmn = -.12; this.pmx = 1.35; this.k = 6; this.fov = 50; this.kilit = false; this.pos = new THREE.Vector3(); }
+  /** konumdan başla (geçiş pürüzsüz olsun) */
+  al(kam) { this.pos.copy(kam.position); this.gec = 1; this.g0 = kam.position.clone(); this.q0 = kam.quaternion.clone(); this.f0 = kam.fov; return this; }
+  bak(hedef, yon, d, hemen) { if (!(d > 0)) d = 1.5; this.H.copy(hedef); const l = Math.hypot(yon.x, yon.z); this.Y = Math.atan2(yon.x, yon.z); const cy = this.y; let f = (this.Y - cy) % 6.28318; if (f > Math.PI) f -= 6.28318; if (f < -Math.PI) f += 6.28318; this.Y = cy + f; this.P = clamp(Math.atan2(yon.y, l), this.pmn, this.pmx); this.D = clamp(d, this.mn, this.mx); if (hemen) { this.y = this.Y; this.p = this.P; this.d = this.D; this.h.copy(this.H); } }
+  adim(dt) { const [bx, by, yk] = bakisAl(); if (!this.kilit) { this.Y -= bx * 1.25; this.P = clamp(this.P + by * 1.1, this.pmn, this.pmx); if (yk) this.D = clamp(this.D * Math.exp(-yk * .32), this.mn, this.mx); } const k = dmp(this.k, dt); this.y += (this.Y - this.y) * k; this.p += (this.P - this.p) * k; this.d += (this.D - this.d) * k; this.h.lerp(this.H, k); const c = Math.cos(this.p), K = M.kam; this.pos.set(this.h.x + Math.sin(this.y) * c * this.d, this.h.y + Math.sin(this.p) * this.d, this.h.z + Math.cos(this.y) * c * this.d); if (this.pos.y < (this.ymin ?? .12)) this.pos.y = this.ymin ?? .12; if (this.ymax && this.pos.y > this.ymax) this.pos.y = this.ymax; K.position.copy(this.pos); K.up.set(0, 1, 0); K.lookAt(this.h); let f = this.fov;
+    if (this.gec > 0) { this.gec = Math.max(0, this.gec - dt / .75); const u = this.gec * this.gec * (3 - 2 * this.gec); const q = K.quaternion.clone(); K.position.lerp(this.g0, u); K.quaternion.copy(q.slerp(this.q0, u)); f = this.fov + (this.f0 - this.fov) * u; } if (Math.abs(K.fov - f) > .01) { K.fov = f; K.updateProjectionMatrix(); } }
+}

@@ -1,0 +1,6 @@
+// 3B noktanın üstünde duran düğmeler
+import * as THREE from 'three'; import { M } from '../cekirdek/motor.js'; import { el, $ } from './ui.js';
+const L = new Set(), _v = new THREE.Vector3(); let kat = null;
+export function isaret(p, metin, f, { tur = '', kok = null } = {}) { kat ||= $('#ui').insertBefore(el('div', { id: 'isk', cl: 'gec', st: 'position:absolute;inset:0;overflow:hidden' }), $('#ui').firstChild); const b = el(f ? 'button' : 'div', { cl: 'isr ' + tur, type: f ? 'button' : null, onclick: f ? e => { e.stopPropagation(); f(); } : null }, el('i', {}), metin && el('span', {}, metin)); b.style.pointerEvents = f ? 'auto' : 'none'; kat.append(b); const o = { p, b, kok, sil() { b.remove(); L.delete(o); }, yaz(t) { const s = b.querySelector('span'); if (s) s.textContent = t; } }; L.add(o); return o; }
+export const isaretSil = () => { for (const o of [...L]) o.sil(); };
+export function isaretAdim() { if (!L.size) return; const W = M.W, H = M.H; for (const o of L) { _v.copy(o.p); if (o.kok) o.kok.localToWorld(_v); _v.project(M.kam); const g = _v.z < 1 && Math.abs(_v.x) < 1.1 && Math.abs(_v.y) < 1.1; o.b.style.visibility = g ? 'visible' : 'hidden'; if (g) o.b.style.transform = `translate(${((_v.x * .5 + .5) * W).toFixed(1)}px,${((-_v.y * .5 + .5) * H).toFixed(1)}px)`; } }

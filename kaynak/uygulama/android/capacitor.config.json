@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.furkan3550.bakimci",
+  "appName": "Bakımcı Simülatör",
+  "webDir": "www",
+  "backgroundColor": "#22303a",
+  "android": { "allowMixedContent": false, "captureInput": false, "webContentsDebuggingEnabled": false },
+  "server": { "androidScheme": "https" }
+}

@@ -1,19 +1,30 @@
 BAKIMCI SİMÜLATÖR: KULLANILAN KAYNAKLAR VE LİSANSLAR
 
-Oyunun kodu, makineleri, binaları, DİO adlı araba, malzeme ve aletlerin üç boyutlu
-modelleri ile sesler bu oyun için üretildi. Aşağıdaki kaynaklar başkalarınındır.
+Fabrikalar, makineler, tır, dorse, binalar, aletler ve ağaç gövdeleri dahil bütün üç
+boyutlu modeller, arayüz ve makine sesleri bu oyun için üretildi. Oyundaki fabrikalar
+hayalîdir, gerçek bir şirketle bağlantısı yoktur. Aşağıdaki kaynaklar başkalarınındır.
 
-1. three.js, GLTFLoader ve yardımcıları      MIT          https://threejs.org
-2. N8AO (ortam gölgesi)                      CC0 1.0      https://github.com/N8python/n8ao
-3. Microsoft Rocketbox (karakter, hareket)   MIT          https://github.com/microsoft/Microsoft-Rocketbox
-4. ROS-Industrial abb (paletleme robotu)     BSD-3        https://github.com/ros-industrial/abb
-5. Poly Haven (gökyüzü, doku, eşya)          CC0 1.0      https://polyhaven.com
-6. Barlow ve Barlow Condensed (yazı tipi)    OFL 1.1      https://github.com/jpt/barlow
+ 1. three.js, GLTFLoader, fflate              MIT            https://threejs.org
+ 2. meshoptimizer                             MIT            https://github.com/zeux/meshoptimizer
+ 3. Microsoft Rocketbox (insan modeli,        MIT            https://github.com/microsoft/Microsoft-Rocketbox
+    hareket kayıtları)
+ 4. Poly Haven (yaprak ve kabuk dokuları)     CC0 1.0        https://polyhaven.com
+ 5. Archivo (yazı tipi)                       OFL 1.1        https://github.com/Omnibus-Type/Archivo
+ 6. OpenStreetMap (sokak düzeni)              ODbL 1.0       https://www.openstreetmap.org/copyright
+    © OpenStreetMap katkıcıları
+ 7. Supertonic 3 (konuşma sesleri)            OpenRAIL-M     https://huggingface.co/Supertone/supertonic-3
+    Karakter sesleri bu modelle önceden üretilmiş yapay seslerdir, gerçek bir kişiye ait değildir.
+ 8. sherpa-onnx (sesleri üretirken)           Apache 2.0     https://github.com/k2-fsa/sherpa-onnx
+ 9. Capacitor (Android uygulaması)            MIT            https://capacitorjs.com
+10. Electron (Windows uygulaması)             MIT            https://www.electronjs.org
 
 ======================================================================
-1 ve 3 için MIT lisansı
-Copyright 2010-2024 Three.js Authors
+MIT lisansı (1, 2, 3, 9, 10)
+Copyright © 2010-2026 three.js authors
+Copyright (c) 2016-2026 Arseny Kapoulkine
 Copyright (c) 2020 Microsoft
+Copyright (c) 2017-present Drifty Co.
+Copyright (c) Electron contributors
 ======================================================================
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -35,39 +46,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-4 için BSD 3-Clause lisansı
-Copyright (c) ROS-Industrial abb katkıda bulunanları
+SIL Open Font License 1.1 (5)
 ======================================================================
 
-Redistribution and use in source and binary forms, with or without modification, are 
-permitted provided that the following conditions are met:
-
-1. Redistributions of source code must retain the above copyright notice, this list of 
-conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright notice, this list of 
-conditions and the following disclaimer in the documentation and/or other materials 
-provided with the distribution.
-
-3. Neither the name of the copyright holder nor the names of its contributors may be used 
-to endorse or promote products derived from this software without specific prior written 
-permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY 
-EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF 
-MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL 
-THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, 
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT 
-OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) 
-HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR 
-TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS 
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-======================================================================
-6 için SIL Open Font License
-======================================================================
-
-Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
