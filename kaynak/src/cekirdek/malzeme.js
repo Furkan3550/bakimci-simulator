@@ -65,7 +65,7 @@ void main(){
 const ORTAMG = /* glsl */`
 uniform float uZ; uniform sampler2D uGurultu; uniform samplerCube uEnv; uniform float uEnvM; uniform vec3 uKA; uniform vec3 uKB; uniform vec3 uKC; uniform float uKutulu; uniform vec3 uSisR; uniform vec2 uSis; uniform float uPoz;
 #ifdef HOL
-uniform sampler3D uProb; uniform vec3 uPA; uniform vec3 uPB; uniform vec3 uPN; uniform float uPS;
+uniform float uFen; uniform sampler3D uProb; uniform vec3 uPA; uniform vec3 uPB; uniform vec3 uPN; uniform float uPS;
 vec3 yuz(vec3 t,float f){ float z=(f*uPN.z+clamp(t.z*uPN.z,.5,uPN.z-.5))/(6.*uPN.z); vec3 c=texture(uProb,vec3(t.xy,z)).rgb; return c*c; }
 vec3 isik(vec3 p,vec3 n){ vec3 t=clamp((p-uPA)/(uPB-uPA),vec3(.004),vec3(.996)); vec3 w=n*n; return uPS*(w.x*yuz(t,n.x>0.?0.:1.)+w.y*yuz(t,n.y>0.?2.:3.)+w.z*yuz(t,n.z>0.?4.:5.)); }
 #else
@@ -182,6 +182,9 @@ void main(){
     vec3 ep=isik(vW+R*.8,R)*.95; float yer=clamp(.5+.55*dot(E,vec3(.36)),.55,1.2); er=mix(er*yer,ep,smoothstep(.35,.85,ro));
   #endif
   vec3 spc=er*(f0*b.x+b.y)*so; c+=spc;
+  #ifdef HOL
+    if(uFen>.001){ float fl=dot(E,vec3(.333)), kr=uFen*(1.-smoothstep(.10,.85,fl)); c+=(dif+f0*.30)*kr*max(dot(N,normalize(V+vec3(0.,.42,0.))),0.)*1.7/(1.+uz*uz*.22)*(.45+.55*ao); }
+  #endif
   #if defined(DIS)||defined(STD)
     { float nl=dot(N,uGun); float g=1.;
       #ifdef USE_SHADOWMAP
@@ -224,7 +227,7 @@ void main(){
 }`;
 export function ortamKur(tip) { // her sahnenin paylaşılan düzgünleri
   const u = { uEnv: { value: null }, uEnvM: { value: 7 }, uKA: { value: new V3(-50, 0, -25) }, uKB: { value: new V3(50, 10, 25) }, uKC: { value: new V3(0, 3, 0) }, uKutulu: { value: 0 }, uSisR: { value: new THREE.Color(.7, .75, .8) }, uSis: { value: new THREE.Vector2(.0016, .6) }, uPoz: { value: 1 } };
-  if (tip === 'HOL') Object.assign(u, { uProb: { value: null }, uPA: { value: new V3() }, uPB: { value: new V3() }, uPN: { value: new V3() }, uPS: { value: 1 } }); else Object.assign(u, { uAmb: { value: Array.from({ length: 6 }, () => new V3(.5, .5, .5)) }, uGun: { value: new V3(.4, .8, .4).normalize() }, uGunR: { value: new V3(2, 1.9, 1.7) } }); if (tip === 'DIS') Object.assign(u, { uLmb: { value: null }, uLmbK: { value: new THREE.Vector4(0, 0, 0, 0) }, uFarP: { value: new V3() }, uFarY: { value: new V3(1, 0, 0) }, uFarR: { value: new V3() }, uGece: { value: 0 }, uIslak: { value: 0 } });
+  if (tip === 'HOL') Object.assign(u, { uFen: { value: 0 }, uProb: { value: null }, uPA: { value: new V3() }, uPB: { value: new V3() }, uPN: { value: new V3() }, uPS: { value: 1 } }); else Object.assign(u, { uAmb: { value: Array.from({ length: 6 }, () => new V3(.5, .5, .5)) }, uGun: { value: new V3(.4, .8, .4).normalize() }, uGunR: { value: new V3(2, 1.9, 1.7) } }); if (tip === 'DIS') Object.assign(u, { uLmb: { value: null }, uLmbK: { value: new THREE.Vector4(0, 0, 0, 0) }, uFarP: { value: new V3() }, uFarY: { value: new V3(1, 0, 0) }, uFarR: { value: new V3() }, uGece: { value: 0 }, uIslak: { value: 0 } });
   return { tip, u, mal: new Map() };
 }
 export function malzeme(O, tip, ek = {}) { // tip: o c k t z(çizgi) zemin merdane film filmc

@@ -4,7 +4,7 @@ import { paket, doku, ikili, birak, dokuBirak } from './paket.js';
 import { ortamKur, malzeme, kupYap, ORTAK } from './malzeme.js';
 import { Yigin, canlandir } from './yigin.js';
 import { Fizik } from './fizik.js';
-import { M, K } from './motor.js';
+import { M, K } from './motor.js'; import { Algi } from './algi.js';
 const _a = new THREE.Vector3();
 export class Hol {
   constructor(ad) { this.ad = ad; this.sahne = new THREE.Scene(); this.sahne.matrixWorldAutoUpdate = true; this.O = ortamKur('HOL'); this.Y = new Yigin(this.O); this.F = new Fizik(); this.mk = []; this.t = 0; }
@@ -20,13 +20,13 @@ export class Hol {
       for (const q of p.M.kati || []) { const a = w(q[0], q[1]), b = w(q[2], q[3]); F.kutu(a[0], a[1], b[0], b[1], q[4], q[5]); } for (const q of p.M.platform || []) { const a = w(q[0], q[1]), b = w(q[2], q[3]); F.platform(a[0], a[1], b[0], b[1], q[4]); } for (const q of p.M.rampa2 || []) { const a = w(q[0], -q[1]), b = w(q[2], -q[3]); F.rampa(a[0], a[1], b[0], b[1], q[4], q[5]); }
       for (const ad in p.M.nkt || {}) { const q = p.M.nkt[ad], a = w(q.p[0], q.p[2]); o.nkt[ad] = { p: new THREE.Vector3(a[0], q.p[1], a[1]), b: new THREE.Vector3(q.b[0] * c, q.b[1], q.b[2] * c), d: q.d }; } const bb = o.kutu = kutuBul(p.M, w, m); if (!o.nkt.genel) { const L = Math.max(bb.x1 - bb.x0, 1.6), D_ = bb.z1 - bb.z0; o.nkt.genel = { p: new THREE.Vector3((bb.x0 + bb.x1) / 2, Math.min(1.5, bb.h * .42), (bb.z0 + bb.z1) / 2 + c * D_ * .18), b: new THREE.Vector3(.55 * c, .2, .83 * c), d: Math.min(15.5, 2.6 + L * .55 + bb.h * .4) }; }
     });
-    ilerle(.88); await new Promise(r => setTimeout(r)); this.Y.kur(this.sahne); for (const m of this.mk) this.Y.film(m.k); ilerle(.97); this.hazir = true; return this;
+    ilerle(.88); await new Promise(r => setTimeout(r)); this.Y.kur(this.sahne); for (const m of this.mk) this.Y.film(m.k); this.algi = new Algi(this); ilerle(.97); this.hazir = true; return this;
   }
   /** nokta ışığı: dinamik nesneler (kişi, araç) için SH yerine ortam küpü 6 renk */
   isikAl(p, hed) { const I = this.D.isik, [nx, ny, nz] = I.n, f = (v, a, b, n) => Math.max(0, Math.min(n - 1, Math.round((v - a) / (b - a) * n - .5))), i = f(p.x, I.a[0], I.b[0], nx), j = f(p.y + 1, I.a[1], I.b[1], ny), l = f(p.z, I.a[2], I.b[2], nz); for (let q = 0; q < 6; q++) { const o = ((q * nz + l) * ny * nx + j * nx + i) * 4, g = this.gb, s = I.g / 65025; hed[q].set(g[o] * g[o] * s, g[o + 1] * g[o + 1] * s, g[o + 2] * g[o + 2] * s); } return hed; }
   adim(dt, t, kam) {
     this.t += dt; if (this.t > .12) { this.t = 0; this.Y.lod(kam.position); }
-    for (const m of this.mk) { const h = m.hedef; m.hiz += Math.sign(h - m.hiz) * Math.min(Math.abs(h - m.hiz), dt * (m.ivme || .9)); m.cal += ((h > .01 ? 1 : 0) - m.cal) * Math.min(1, dt * 1.5); m.faz = (m.faz + m.hiz * dt) % 4008; ORTAK.uFaz.value[m.i] = m.faz; if (m.k.kay) m.k.kay.value = m.faz % 1336; if (m.cal > .01) { const d = Math.hypot(kam.position.x - m.x, kam.position.z - m.z) - 12; if (d < 34) canlandir(this.Y, m.k, dt, t, m.hiz, m.cal); } }
+    for (const m of this.mk) { const h = m.hedef; m.hiz += Math.sign(h - m.hiz) * Math.min(Math.abs(h - m.hiz), dt * (m.ivme || .9)); m.cal += ((h > .01 ? 1 : 0) - m.cal) * Math.min(1, dt * 1.5); m.faz = (m.faz + m.hiz * dt) % 4008; ORTAK.uFaz.value[m.i] = m.faz; if (m.k.kay) m.k.kay.value = m.faz % 1336; if (m.cal > .01) { const d = Math.hypot(kam.position.x - m.x, kam.position.z - m.z) - 12; if (d < 34) canlandir(this.Y, m.k, dt, t, m.hiz, m.cal); } } this.algi?.adim(t, dt, kam, window.__o?.oy?.p); const fe = this.O.u.uFen, fh = window.__o?.kip === 'makine' ? 1 : 0; if (fe.value !== fh) fe.value += Math.sign(fh - fe.value) * Math.min(Math.abs(fh - fe.value), dt * 2.2);
   }
   ikaz(m, d) { m.durum = d; this.Y.ikaz(m.k, d); }
   bul(ad, no = 1) { return this.mk.find(m => m.ad === ad && m.no === no) || this.mk.find(m => m.ad === ad); }

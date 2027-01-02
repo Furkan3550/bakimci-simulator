@@ -82,7 +82,7 @@ class Y(Yapi4):
         V = np.asarray(V, float)
         if s.bos or len(V) == 0: return s
         if mal in ('kadran', 'etiket', 'ekran'):  # eski kitaplığın dokuları -> ortak atlas
-            a, b, c, dd = uvr(ATL.al({'kadran': 'kadran|bar|120x120', 'etiket': 'plaka|motor|96x60', 'ekran': 'ekran|hat|320x200'}[mal], *{'kadran': (120, 120), 'etiket': (96, 60), 'ekran': (320, 200)}[mal])); U = np.asarray(U, float); lo, hi = U.min(0), U.max(0); q = (U - lo) / np.maximum(hi - lo, 1e-9); U = np.stack([a + q[:, 0] * (c - a), b + q[:, 1] * (dd - b)], 1); mal = 'yazi'
+            a, b, c, dd = uvr(ATL.al({'kadran': 'kadran|bar|120x120', 'etiket': 'plaka|motor|96x60', 'ekran': 'ekran|hat|320x200'}[mal], *{'kadran': (120, 120), 'etiket': (96, 60), 'ekran': (320, 200)}[mal])); U = np.asarray(U, float); lo, hi = (U[0], U[2]) if len(U) == 4 else (U.min(0), U.max(0)); di = hi - lo; q = (U - lo) / np.where(np.abs(di) < 1e-9, 1e-9, di); U = np.stack([a + q[:, 0] * (c - a), b + q[:, 1] * (dd - b)], 1); mal = 'yazi'
         elif mal in ('etikety', 'etiket2'):  # eski yardımcı tesis atlası: hücre numarasından yeni levha
             U = np.asarray(U, float); m = U.mean(0); i = int(m[0] * 8) + int(m[1] * 8) * 8; r = int((m[1] * 8) % 1 * 4); K = eskietiket(i, r) if mal == 'etikety' else 'plaka|motor|96x60'; w_, h_ = map(int, K.rsplit('|', 1)[1].split('x')); a, b, c, dd = uvr(ATL.al(K, w_, h_)); lo, hi = U.min(0), U.max(0); q = (U - lo) / np.maximum(hi - lo, 1e-9); U = np.stack([a + q[:, 0] * (c - a), dd + q[:, 1] * (b - dd)], 1); mal = 'yazi'
         e = np.sort(V.max(0) - V.min(0))[::-1]
